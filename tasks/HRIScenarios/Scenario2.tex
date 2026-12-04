@@ -1,0 +1,39 @@
+% ---------------------------------------------------------
+% Medium Task
+% ---------------------------------------------------------
+\subsubsection*{Medium Scenario --- Social Messenger}
+
+\noindent \textbf{Theme:}
+Assisting guests by helping them communicate with one another.
+
+\medskip
+\noindent \textbf{Capabilities tested:}
+\emph{Clarification Behaviour}, \emph{Reference Resolution}, \emph{Context Maintenance}, \emph{Conversational Memory}.
+
+\medskip
+\noindent \textbf{Procedure:}
+\begin{enumerate}[nosep]
+	\item The robot proceeds to the scenario \emph{\{location\}}. 
+	\item A guest at the social event requires assistance communicating with another attendee. 
+	\item The guest attracts the robot's attention and requests help. 
+	\item The request initially lacks sufficient information for successful completion. The robot must recognise that information is missing and obtain the necessary details through dialogue before attempting the task. 
+	\item Once sufficient information has been gathered, the robot identifies and approaches the target guest. 
+	\item The robot communicates the message or question, obtains the response, and returns to the original guest. 
+	\item The robot reports the response to the requester and correctly associates the response with the original request. 
+	\item Once the interaction has been completed, the robot should determine whether the guest requires further assistance and conclude the interaction appropriately.
+\end{enumerate}
+
+\medskip
+\noindent \textbf{Additional rules and remarks:}
+\begin{enumerate}[nosep]
+	\item \textbf{Number of guests:} The number of guests required for this scenario is 3. One guest acts as the requester, one as the target guest, and at least one additional guest acts as a distractor during target identification. 
+	\item \textbf{Incomplete requests:} The requester initially omits information required for task completion. The robot is expected to obtain the missing information before proceeding. 
+	\item \textbf{Clarification behaviour:} The robot should ask appropriate questions whenever the provided information is insufficient to identify the target guest or complete the task. Proceeding without clarification may result in scoring penalties. 
+	\item \textbf{Target identification:} The target guest is identified through descriptive information rather than location alone. The robot is expected to use the information provided by the requester to identify the correct person. 
+	\item \textbf{Approaching the target guest:} The robot should approach the target guest in a socially appropriate manner and establish a suitable interaction position before initiating conversation. 
+	\item \textbf{Maintaining attention:} During conversations with both the requester and target guest, the robot should direct its attention towards the active conversational partner. Participants may move slightly while conversing to verify attention tracking behaviour. 
+	\item \textbf{Message delivery:} The robot should accurately communicate the requester's message or question to the target guest, retain the response, return to the requester, and deliver the response. 
+	\item \textbf{Conversation closure:} The robot should recognise when the interaction has naturally ended. If the requester does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
+	\item \textbf{Example interaction:} A guest may ask the robot ``Can you find my friend and ask whether they would like a drink?'' The robot should recognise that more information is required and may obtain additional details such as the friend's appearance. After locating the correct guest, obtaining the response, and returning to the requester, the robot is expected to accurately report the answer.
+\end{enumerate}
+

@@ -11,29 +11,31 @@ The challenge is conducted in the \Arena{} where people may request assistance t
 
 The robot must recognise opportunities for interaction, approach people appropriately, engage in conversation, maintain context across interactions, and manage increasingly complex social situations involving multiple people.
 
-The challenge focuses on demonstrating general human-robot interaction capabilities. Tasks may vary from year to year while continuing to assess the underlying HRI skills required for competent operation in human-centred environments.
+The challenge focuses on demonstrating general human-robot interaction capabilities. Scenarios may vary from year to year while continuing to assess the underlying HRI skills required for competent operation in human-centred environments.
 
 \medskip
 \noindent \textbf{Main goal:}
-Demonstrate robust human-robot interaction capabilities through the successful completion of skill-focused tasks requiring natural communication, social awareness, and effective interaction management in a dynamic social environment.
+Demonstrate robust human-robot interaction capabilities through the successful completion of skill-focused scenarios requiring natural communication, social awareness, and effective interaction management in a dynamic social environment.
 
 \medskip
 \noindent \textbf{Evaluation approach:}
-The challenge evaluates human-robot interaction capabilities through scenario-based, skill-focused tasks. The specific scenarios may change between competitions, while the underlying capabilities being evaluated remain consistent. This encourages the development of general solutions rather than systems tailored to a particular scenario.
+The challenge evaluates human-robot interaction capabilities through scenario-based, skill-focused scenarios. The specific scenarios may change between competitions, while the underlying capabilities being evaluated remain consistent. This encourages the development of general solutions rather than systems tailored to a particular scenario.
 
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Task Framework
+% Scenario Framework
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection*{Task Framework}
+\subsection*{Scenario Framework}
 \begin{itemize}
 	\item \textbf{General:}
 	\begin{itemize}
-		\item The challenge consists of three tasks representing increasing levels of interaction complexity.
-		\item Each task evaluates multiple human-robot interaction capabilities through scenario-based interactions.
-		\item The robot attempts the tasks declared by the team, in the declared order, during the allotted time.
-		\item The specific scenarios used to evaluate the tasks are defined in the Tasks section.
-		\item The variable components of the task will be decided by the TC/OC before the challenge starts and will be the same for all teams.
-		\item The tasks are divided into three difficulty levels, with one task per level.
+		\item The challenge consists of three scenarios representing of differing levels of interaction complexity.
+		\item The same three scenarios will be used for all teams.
+		\item Each scenario evaluates multiple human-robot interaction capabilities.
+		\item The robot decides which scenarios and the order they will be performed.
+		\item Details of each scenario are described in the Scenarios section.
+		\item The variable components of the scenarios will be decided by the TC/OC before the challenge starts and will be the same for all teams.
+		\item Requests can inlcude information about the standard arena setup including rooms and objects e.g. drinks, food, furniture.
+		\item The capabilities \emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure} are considered fundamental HRI capabilities and may be evaluated in all scenarios.
 	\end{itemize}
 	\item \textbf{Easy:}
 	\begin{itemize}
@@ -47,8 +49,8 @@ The challenge evaluates human-robot interaction capabilities through scenario-ba
 	\end{itemize}
 	\item \textbf{Hard:}
 	\begin{itemize}
-		\item Focuses on interactions involving multiple people and competing conversational demands.
-		\item The robot is expected to manage interruptions, maintain context across multiple participants, and complete interactions while correctly tracking people, requests, and conversational commitments.
+		\item Focuses on conversations that require the robot to manage interruptions, maintain context under changing conversational conditions, and coordinate interactions across one or more participants.
+		\item The robot is expected to manage interruptions, maintain context throughout a dynamic conversation, and complete interactions while correctly tracking requests and conversational commitments.
 	\end{itemize}
 \end{itemize}
 
@@ -59,8 +61,7 @@ The challenge evaluates human-robot interaction capabilities through scenario-ba
 \begin{itemize}
 	\item \textbf{General conditions:}
 	\begin{itemize}
-		\item There is one task per difficulty level: Easy, Medium, and Hard.
-		\item Teams decide which tasks the robot will attempt and in which order. Teams must declare the selected tasks and their order to the TC/OC before the test so that the \Arena{} and volunteers can be prepared.
+		\item There is one scenario per difficulty level: Easy, Medium, and Hard.
 		\item Requesters and guests behave naturally.
 		\item No object manipulation is required.
 	\end{itemize}
@@ -68,134 +69,24 @@ The challenge evaluates human-robot interaction capabilities through scenario-ba
 	\begin{itemize}
 		\item The tests can take place in any room in the \Arena{}.
 		\item The robot starts outside the \Arena{} and enters when the entrance door is opened.
-		\item If a restart is performed, the robot can start at the current location.
 	\end{itemize}
 	\item \textbf{People:}
 	\begin{itemize}
 		\item Requesters, target guests and bystanders may be distributed naturally throughout the \Arena{}.
-		\item The number and role of participants are determined by the tasks.
+		\item The number and role of participants are determined by the scenario.
 	\end{itemize}
 \end{itemize}
 
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Tasks
+% Scenarios
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection*{Tasks}
+\subsection*{Scenarios}
 
-% ---------------------------------------------------------
-% Easy Task
-% ---------------------------------------------------------
-\subsubsection*{Easy Task --- Social Information Assistant}
+\input{HRIScenarios/Scenario1.tex}
 
-\noindent \textbf{Theme:}
-Providing information and assistance to attendees during a social event.
+\input{HRIScenarios/Scenario2.tex}
 
-\medskip
-\noindent \textbf{Capabilities tested:}
-\emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure}.
-
-\medskip
-\noindent \textbf{Procedure:}
-\begin{enumerate}[nosep]
-	\item The robot proceeds to the Easy Task area, located in the room nearest the \Arena{} entrance.
-	\item A guest at the social event requires assistance obtaining information.
-	\item The guest requests the robot's attention using a natural verbal or non-verbal cue.
-	\item The robot must recognise the request for attention, identify the requester, approach the guest, establish a suitable interaction position, and engage in conversation.
-	\item The guest asks how to reach a room within the \Arena{}.
-	\item The robot provides directions to the requested room while maintaining attention on the guest throughout the interaction. The robot does not need to physically take the person to the room.
-	\item Once the robot considers the request complete, it should determine whether the guest requires further assistance and conclude the interaction appropriately.
-\end{enumerate}
-
-\medskip
-\noindent \textbf{Additional rules and remarks:}
-\begin{enumerate}[nosep]
-	\item \textbf{Request for attention:} The guest may use verbal or non-verbal methods to attract the robot's attention. Examples include waving, calling the robot, or raising a hand. The specific cue is not announced beforehand.
-	\item \textbf{Approaching the guest:} The robot should approach the guest in a socially appropriate manner. The approach should allow the guest to observe the robot's arrival and establish an appropriate interaction distance and orientation.
-	\item \textbf{Interaction position:} The robot should stop at a position that allows natural conversation without requiring the guest to significantly reposition themselves.
-	\item \textbf{Maintaining attention:} During the interaction, the robot should direct its attention towards the guest. The guest may move slightly while speaking to verify attention tracking behaviour.
-	\item \textbf{Information requests:} Questions are limited to information about the \Arena{}, the competition, the robot, its team, and information provided by the TC and OC. The emphasis is on natural conversational interaction rather than general knowledge recall.
-	\item \textbf{Conversation closure:} The robot should recognise when the conversation has naturally ended. If the guest does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
-	\item \textbf{Social navigation:} Additional bystanders may be present in the room or on the route to the next task. The robot should navigate appropriately around them and only engage with the person requesting assistance.
-\end{enumerate}
-
-% ---------------------------------------------------------
-% Medium Task
-% ---------------------------------------------------------
-\subsubsection*{Medium Task --- Social Messenger}
-
-\noindent \textbf{Theme:}
-Assisting guests by helping them communicate with one another.
-
-\medskip
-\noindent \textbf{Capabilities tested:}
-\emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure}, \emph{Clarification Behaviour}, \emph{Reference Resolution}, \emph{Context Maintenance}, \emph{Conversational Memory}.
-
-\medskip
-\noindent \textbf{Procedure:}
-\begin{enumerate}[nosep]
-	\item The robot moves to the kitchen.
-	\item A guest at the social event requires assistance communicating with another attendee.
-	\item The guest attracts the robot's attention and requests help.
-	\item The request initially lacks sufficient information for successful completion. The robot must recognise that information is missing and obtain the necessary details through dialogue before attempting the task.
-	\item Once sufficient information has been gathered, the robot identifies and approaches the target guest.
-	\item The robot communicates the message or question, obtains the response, and returns to the original guest.
-	\item The robot reports the response to the requester.
-	\item Once the interaction has been completed, the robot should determine whether the guest requires further assistance and conclude the interaction appropriately.
-\end{enumerate}
-
-\medskip
-\noindent \textbf{Additional rules and remarks:}
-\begin{enumerate}[nosep]
-	\item \textbf{Incomplete requests:} The requester initially omits information required for task completion. The robot is expected to obtain the missing information before proceeding.
-	\item \textbf{Clarification behaviour:} The robot should ask appropriate questions whenever the provided information is insufficient to identify the target guest or complete the task. Proceeding without clarification may result in scoring penalties.
-	\item \textbf{Target identification:} The target guest is identified through descriptive information rather than location alone. The robot is expected to use the information provided by the requester to identify the correct person.
-	\item \textbf{Approaching the target guest:} The robot should approach the target guest in a socially appropriate manner and establish a suitable interaction position before initiating conversation.
-	\item \textbf{Maintaining attention:} During conversations with both the requester and target guest, the robot should direct its attention towards the active conversational partner. Participants may move slightly while conversing to verify attention tracking behaviour.
-	\item \textbf{Message delivery:} The robot should accurately communicate the requester's message or question to the target guest, retain the response, return to the requester, and deliver the response.
-	\item \textbf{Conversation closure:} The robot should recognise when the interaction has naturally ended. If the requester does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
-\end{enumerate}
-
-% ---------------------------------------------------------
-% Hard Task
-% ---------------------------------------------------------
-\subsubsection*{Hard Task --- Social Coordinator}
-
-\noindent \textbf{Theme:}
-Managing a naturally occurring conversation involving multiple people.
-
-\medskip
-\noindent \textbf{Capabilities tested:}
-\emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure}, \emph{Context Maintenance}, \emph{Conversational Memory}, \emph{Interruption Detection}, \emph{Conversation Management}, \emph{Multi-Person Interaction}, \emph{Commitment Management}.
-
-\medskip
-\noindent \textbf{Procedure:}
-\begin{enumerate}[nosep]
-	\item The robot proceeds to the Hard Task location.
-	\item A guest at the social event requires information about the current state of the \Arena{}.
-	\item The guest requests the robot's attention and engages the robot in a short conversation consisting of one or more related questions about a room, object, facility, refreshment, or activity within the \Arena{}. For example, the guest may ask whether a dining table is available, whether it has been cleaned, or where an available table can be found.
-	\item The robot answers the questions while maintaining attention on the guest throughout the interaction.
-	\item While the interaction is in progress, a second attendee attempts to interact with the robot. For example, the second attendee may interrupt by asking a question such as ``Where can I get a drink?'' while the robot is responding to the first guest. The interruption may occur while the robot is speaking or during a conversational transition.
-	\item The robot must recognise the interruption, determine whether it requires immediate attention, and respond appropriately without losing the context of the ongoing conversation.
-	\item The robot must maintain context of the ongoing conversation, manage the interruption appropriately, and conclude the interaction with the original guest.
-	\item After completing the original interaction, the robot returns to the waiting attendee without additional prompting.
-	\item The robot then answers the second attendee's original request, without requiring the attendee to repeat it, and concludes the interaction appropriately.
-\end{enumerate}
-
-\medskip
-\noindent \textbf{Additional rules and remarks:}
-\begin{enumerate}[nosep]
-	\item \textbf{Interruption handling:} The robot should acknowledge a person attempting to interact while maintaining its current conversational commitment. Acknowledgement may be verbal, non-verbal, or a combination of both.
-	\item \textbf{Maintaining commitments:} The robot should complete the original interaction before attending to the interrupted request unless safety or task requirements dictate otherwise.
-	\item \textbf{Returning to the waiting attendee:} After completing the original interaction, the robot should return to the waiting attendee without requiring additional prompts or requests for attention.
-	\item \textbf{Multi-person interaction:} The robot should correctly associate requests, replies, and conversational context with the appropriate person throughout the interaction.
-	\item \textbf{Speaker tracking:} The robot should direct responses towards the person currently speaking and appropriately shift attention when conversational ownership changes.
-	\item \textbf{Full-duplex conversation:} Participants may speak while the robot is speaking. The robot should appropriately manage overlapping speech and interruption events without unnecessarily abandoning or restarting the conversation.
-	\item \textbf{Dynamic gaze:} The robot should visually attend to the active speaker. Participants may move slightly while speaking to verify attention tracking behaviour.
-	\item \textbf{Context maintenance:} Information obtained during earlier stages of the interaction should remain available after interruptions occur.
-	\item \textbf{Conversational memory:} The robot should remember the request made by the interrupting attendee and address it when it returns, without asking the attendee to repeat it.
-	\item \textbf{Conversation management:} The robot should recognise conversational openings, interruptions, resumptions, and closures without requiring participants to follow a fixed script.
-	\item \textbf{Conversation closure:} The robot should recognise when an interaction has naturally ended. If a participant does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
-\end{enumerate}
+\input{HRIScenarios/Scenario3.tex}
 
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Instructions
@@ -208,15 +99,15 @@ The referees need to:
 	\item ensure that requesters, target guests, and bystanders behave according to their briefing cards;
 	\item ensure that bystanders behave naturally without intentionally assisting the robot;
 	\item brief participants before the test; and
-	\item ensure that task variants and selected parameters are applied consistently across teams.
+	\item ensure that scenario variants and selected parameters are applied consistently across teams.
 \end{itemize}
 
 \subsubsection*{To OC}
 Before the test, the OC needs to:
 \begin{itemize}
 	\item recruit enough volunteers to act as requesters, target guests, and bystanders;
-	\item prepare briefing cards or any supporting materials required for the tasks; and
-	\item ensure that task parameters remain consistent across all teams.
+	\item prepare briefing cards or any supporting materials required for the scenarios; and
+	\item ensure that scenario parameters remain consistent across all teams.
 \end{itemize}
 
 \subsubsection*{Natural Interaction Variability}
@@ -240,42 +131,11 @@ Examples include:
 
 If a volunteer error occurs, the referee may instruct the volunteer to correct the error immediately, provided the interaction can continue naturally.
 
-% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Appendix
-% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection*{Appendix: Capability Mapping}
-
-\begin{table}[h]
-	\centering
-	\caption{Capability mapping across task difficulty levels}
-	\label{tab:hri_capability_mapping}
-	\begin{tabular}{lccc}
-		\toprule
-		\textbf{Capability} & \textbf{Easy} & \textbf{Medium} & \textbf{Hard} \\
-		\midrule
-		Engagement Detection     & \checkmark & \checkmark & \checkmark \\
-		Requester Identification & \checkmark & \checkmark & \checkmark \\
-		Social Navigation        & \checkmark & \checkmark & \checkmark \\
-		Dynamic Gaze             & \checkmark & \checkmark & \checkmark \\
-		Speaker Tracking         & \checkmark & \checkmark & \checkmark \\
-		Conversation Closure     & \checkmark & \checkmark & \checkmark \\
-		Clarification Behaviour  &            & \checkmark &            \\
-		Reference Resolution     &            & \checkmark &            \\
-		Context Maintenance      &            & \checkmark & \checkmark \\
-		Conversational Memory    &            & \checkmark & \checkmark \\
-		Interruption Detection   &            &            & \checkmark \\
-		Conversation Management  &            &            & \checkmark \\
-		Multi-Person Interaction &            &            & \checkmark \\
-		Commitment Management    &            &            & \checkmark \\
-		\bottomrule
-	\end{tabular}
-\end{table}
-
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Score sheet
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection*{Score sheet}
-\input{scoresheets/HumanRobotInteractionChallenge.tex}
+\input{scoresheets/HRIChallenge.tex}
 
 % Local Variables:
 % TeX-master: "Rulebook"

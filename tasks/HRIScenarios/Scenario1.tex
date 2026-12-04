@@ -1,0 +1,38 @@
+% ---------------------------------------------------------
+% Easy Task
+% ---------------------------------------------------------
+\subsubsection*{Easy Scenario --- Social Information Assistant}
+
+\noindent \textbf{Theme:}
+Providing information and assistance to attendees during a social event.
+
+\medskip
+\noindent \textbf{Capabilities tested:}
+\emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure}.
+
+\medskip
+\noindent \textbf{Procedure:}
+\begin{enumerate}[nosep]
+	\item The robot proceeds to the scenario \emph{\{location\}}. 
+	\item Two guests are present in the area. 
+	\item One guest requires assistance obtaining information and requests the robot's attention using a natural verbal or non-verbal cue. 
+	\item The robot must recognise the request for attention, identify the requester, approach the correct guest, establish a suitable interaction position, and engage in conversation. 
+	\item The guest asks how to reach a room within the \Arena{}. 
+	\item The robot provides directions to the requested room while maintaining attention on the guest throughout the interaction. The robot does not need to physically accompany the guest to the room. 
+	\item Once the robot considers the request complete, it should determine whether the guest requires further assistance and conclude the interaction appropriately.
+\end{enumerate}
+
+\medskip
+\noindent \textbf{Additional rules and remarks:}
+\begin{enumerate}[nosep]
+	\item \textbf{Number of guests:} The number of guests required for this scenario is 2. Only one guest will request assistance. 
+	\item \textbf{Request for attention:} The guest may use verbal or non-verbal methods to attract the robot's attention. Examples include waving, calling the robot, or raising a hand. The specific cue is not announced beforehand. 
+	\item \textbf{Approaching the guest:} The robot should approach the guest in a socially appropriate manner and establish an interaction position that allows natural conversation without requiring the guest to significantly reposition themselves.
+	\item \textbf{Maintaining attention:} During the interaction, the robot should direct its attention towards the guest. The guest may move slightly while speaking to verify attention tracking behaviour. 
+	\item \textbf{Information requests:} Questions are limited to information about locations and facilities within the \Arena{}. The emphasis is on natural conversational interaction rather than general knowledge recall. 
+	\item \textbf{Conversation closure:} The robot should recognise when the conversation has naturally ended. If the guest does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving. 
+	\item \textbf{Social navigation:} Additional bystanders may be present in the room or on the route to the next task. The robot should navigate appropriately around them and only engage with the person requesting assistance.
+	\item \textbf{Example interaction:} Two guests may be present in the area, but only one requests assistance. For example, a guest may wave to attract the robot's attention and ask ``How do I get to the living room?'' The robot is expected to identify the requester, approach appropriately, provide directions, determine whether any further assistance is required, and conclude the interaction naturally.
+\end{enumerate}
+
+
