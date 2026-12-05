@@ -1,0 +1,35 @@
+% ---------------------------------------------------------
+% Hard Task
+% ---------------------------------------------------------
+\subsubsection*{Hard Scenario --- Interrupted Conversation}
+
+\noindent \textbf{Theme:}
+Managing a natural conversation in which the user may interrupt the robot while it is speaking.
+
+\medskip
+\noindent \textbf{Capabilities tested:}
+\emph{Context Maintenance}, \emph{Conversational Memory}, \emph{Interruption Detection}, \emph{Conversation Management}.
+\medskip
+\noindent \textbf{Procedure:}
+\begin{enumerate}[nosep]
+	\item The robot proceeds to the scenario \emph{\{location\}}. 
+	\item The guest requests the robot's attention and engages in a short conversation consisting of one or more related questions about a room, object, facility, refreshment, or activity within the \Arena{}. For example, the guest may ask whether a dining table is available, whether it has been cleaned, or where they can get a drink.
+	\item The robot answers the questions while maintaining attention on the guest throughout the interaction.
+	\item While responding to one of the guest's questions, the robot is interrupted by the guest while the robot is speaking.
+	\item The interruption modifies, clarifies, corrects, or extends the current conversation. For example, the guest may provide additional constraints, correct a previous statement, or revise the original question.
+	\item The robot must recognise that the guest has begun speaking while the robot is speaking.
+	\item The robot should continue the conversation using the updated information and appropriately resume, revise, or conclude any interrupted response.
+	\item The conversation may continue through additional exchanges before being naturally concluded.
+	\item The robot recognises the end of the interaction and concludes the conversation appropriately.
+\end{enumerate}
+
+\medskip
+\noindent \textbf{Additional rules and remarks:}
+\begin{enumerate}[nosep]
+	\item \textbf{Number of guests:} The number of guests required for this scenario is 1.
+	\item \textbf{Interruption timing:} The interruption may occur at any point during a robot utterance.
+	\item \textbf{Full-duplex interaction:} Participants may speak while the robot is speaking. Guests are encouraged to interact naturally and are not required to wait for the robot to finish speaking before providing additional information.
+	\item \textbf{Conversation continuity:} The robot should maintain conversational context across interruption events and retain information provided earlier in the interaction without requiring the guest to unnecessarily repeat information.
+	\item \textbf{Conversation closure:} The robot should recognise when an interaction has naturally ended. If a participant does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
+	\item \textbf{Example interaction:} ``What refreshments are available?'' While the robot is responding, the guest may interrupt with additional information such as ``Actually, never mind the refreshments. Can you tell me what food is available instead?''. The conversation may then continue with additional questions about the available food before being naturally concluded.
+\end{enumerate}

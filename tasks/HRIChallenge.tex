@@ -1,0 +1,142 @@
+\section{Human Robot Interaction Challenge}
+\label{test:human-robot-interaction-challenge}
+
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Description
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Description}
+The Human-Robot Interaction Challenge evaluates a robot's ability to interact naturally and effectively with people in a dynamic social environment.
+
+The challenge is conducted in the \Arena{} where people may request assistance through natural verbal and non-verbal behaviours.
+
+The robot must recognise opportunities for interaction, approach people appropriately, engage in conversation, maintain context across interactions, and manage increasingly complex social situations involving multiple people.
+
+The challenge focuses on demonstrating general human-robot interaction capabilities. Scenarios may vary from year to year while continuing to assess the underlying HRI skills required for competent operation in human-centred environments.
+
+\medskip
+\noindent \textbf{Main goal:}
+Demonstrate robust human-robot interaction capabilities through the successful completion of skill-focused scenarios requiring natural communication, social awareness, and effective interaction management in a dynamic social environment.
+
+\medskip
+\noindent \textbf{Evaluation approach:}
+The challenge evaluates human-robot interaction capabilities through scenario-based, skill-focused scenarios. The specific scenarios may change between competitions, while the underlying capabilities being evaluated remain consistent. This encourages the development of general solutions rather than systems tailored to a particular scenario.
+
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Scenario Framework
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Scenario Framework}
+\begin{itemize}
+	\item \textbf{General:}
+	\begin{itemize}
+		\item The challenge consists of three scenarios representing of differing levels of interaction complexity.
+		\item The same three scenarios will be used for all teams.
+		\item Each scenario evaluates multiple human-robot interaction capabilities.
+		\item The robot decides which scenarios and the order they will be performed.
+		\item Details of each scenario are described in the Scenarios section.
+		\item The variable components of the scenarios will be decided by the TC/OC before the challenge starts and will be the same for all teams.
+		\item Requests can inlcude information about the standard arena setup including rooms and objects e.g. drinks, food, furniture.
+		\item The capabilities \emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure} are considered fundamental HRI capabilities and may be evaluated in all scenarios.
+	\end{itemize}
+	\item \textbf{Easy:}
+	\begin{itemize}
+		\item Focuses on direct interaction between the robot and a single person.
+		\item The robot is expected to recognise a request for assistance, approach appropriately, engage in conversation, and successfully conclude the interaction.
+	\end{itemize}
+	\item \textbf{Medium:}
+	\begin{itemize}
+		\item Focuses on interactions that require the robot to gather, retain, and use information throughout a multi-step interaction.
+		\item The robot is expected to maintain conversational context, resolve incomplete information, and apply information acquired earlier in the interaction.
+	\end{itemize}
+	\item \textbf{Hard:}
+	\begin{itemize}
+		\item Focuses on conversations that require the robot to manage interruptions, maintain context under changing conversational conditions, and coordinate interactions across one or more participants.
+		\item The robot is expected to manage interruptions, maintain context throughout a dynamic conversation, and complete interactions while correctly tracking requests and conversational commitments.
+	\end{itemize}
+\end{itemize}
+
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Setup
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Setup}
+\begin{itemize}
+	\item \textbf{General conditions:}
+	\begin{itemize}
+		\item There is one scenario per difficulty level: Easy, Medium, and Hard.
+		\item Requesters and guests behave naturally.
+		\item No object manipulation is required.
+	\end{itemize}
+	\item \textbf{Location:}
+	\begin{itemize}
+		\item The tests can take place in any room in the \Arena{}.
+		\item The robot starts outside the \Arena{} and enters when the entrance door is opened.
+	\end{itemize}
+	\item \textbf{People:}
+	\begin{itemize}
+		\item Requesters, target guests and bystanders may be distributed naturally throughout the \Arena{}.
+		\item The number and role of participants are determined by the scenario.
+	\end{itemize}
+\end{itemize}
+
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Scenarios
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Scenarios}
+
+\input{tasks/HRIScenarios/Scenario1.tex}
+
+\input{tasks/HRIScenarios/Scenario2.tex}
+
+\input{tasks/HRIScenarios/Scenario3.tex}
+
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Instructions
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Instructions}
+
+\subsubsection*{To Referee}
+The referees need to:
+\begin{itemize}
+	\item ensure that requesters, target guests, and bystanders behave according to their briefing cards;
+	\item ensure that bystanders behave naturally without intentionally assisting the robot;
+	\item brief participants before the test; and
+	\item ensure that scenario variants and selected parameters are applied consistently across teams.
+\end{itemize}
+
+\subsubsection*{To OC}
+Before the test, the OC needs to:
+\begin{itemize}
+	\item recruit enough volunteers to act as requesters, target guests, and bystanders;
+	\item prepare briefing cards or any supporting materials required for the scenarios; and
+	\item ensure that scenario parameters remain consistent across all teams.
+\end{itemize}
+
+\subsubsection*{Natural Interaction Variability}
+Requesters, target guests, and bystanders are expected to behave naturally.
+
+The robot should be robust to variations in wording, timing, pauses, conversational style, and other natural human behaviours.
+
+Natural variation in volunteer behaviour is considered part of the challenge and should not be treated as an error.
+
+\subsubsection*{Volunteer Errors}
+A volunteer error occurs when a participant deviates from their briefing card in a way that prevents or substantially reduces the robot's opportunity to demonstrate a scored capability.
+
+Examples include:
+\begin{itemize}[nosep]
+	\item providing information before the robot has requested it when clarification behaviour is being evaluated;
+	\item identifying a target guest before reference resolution can be demonstrated;
+	\item failing to perform a required interruption;
+	\item omitting a required follow-up question;
+	\item removing a capability trigger from the interaction.
+\end{itemize}
+
+If a volunteer error occurs, the referee may instruct the volunteer to correct the error immediately, provided the interaction can continue naturally.
+
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Score sheet
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Score sheet}
+\input{scoresheets/HRIChallenge.tex}
+
+% Local Variables:
+% TeX-master: "Rulebook"
+% End:
