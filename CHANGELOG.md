@@ -16,6 +16,14 @@ All notable changes to this project will be documented in this file.
 
 * [#1069](https://github.com/RoboCupAtHome/RuleBook/pull/1069) Clarification for penalty application
   * Generalize the rule so that penalties usually only reduce points scored after the penalty is incurred.
+* [#1064](https://github.com/RoboCupAtHome/RuleBook/pull/1064) Update **GPSR** with command category selection and revised scoring
+  * Introduce ten defined command categories covering information, perception, human interaction, object manipulation, and domestic-environment interaction.
+  * Before each test, teams select at least three categories for their command pool. The three commands are generated from three different selected categories; missing or invalid selections default to all categories.
+  * Introduce the Category Coverage Factor, which scales command-solving points according to the proportion of available categories selected by the team.
+  * Rebalance the scoresheet: remove plan-demonstration points, increase command-solving points, adjust speech-understanding penalties, and increase the interleaved-task reward.
+  * Add dynamic command adaptation as an optional goal, requiring the robot to respond to an interruption and execute an updated command.
+  * Require commands to be received through spoken interaction and remove the option and penalty for bypassing speech recognition.
+  * Clarify the category-submission procedure, command-generation timing, Instruction Point announcement, and referee and OC responsibilities.
 * [#1059](https://github.com/RoboCupAtHome/RuleBook/pull/1059) Remove **Restaurant**
   * The task did not align with the new stageless format. Previously run only once, it required complex scheduling and had qualification barriers in 2026.
   * Robot skills tested in Restaurant will be integrated into other tasks in the future
