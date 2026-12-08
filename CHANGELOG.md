@@ -14,6 +14,8 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
+* [#1069](https://github.com/RoboCupAtHome/RuleBook/pull/1069) Clarification for penalty application
+  * Generalize the rule so that penalties usually only reduce points scored after the penalty is incurred.
 * [#1062](https://github.com/RoboCupAtHome/RuleBook/pull/1062) Laundry updates:
   * Expanded the setup and to include trousers
   * Start the tasks with a flattened T-shirt already on the table.
