@@ -1,0 +1,38 @@
+% ---------------------------------------------------------
+% Hard Task
+% ---------------------------------------------------------
+\subsubsection*{Hard Scenario --- Multi-Person Conversation}
+
+\noindent \textbf{Theme:}
+Managing a conversation involving multiple participants while maintaining separate conversational contexts.
+
+\medskip
+\noindent \textbf{Capabilities tested:}
+\emph{Context Maintenance}, \emph{Conversational Memory}, \emph{Conversation Management}, \emph{Multi-Person Interaction}.
+
+\medskip
+\noindent \textbf{Procedure:}
+\begin{enumerate}[nosep] 
+    \item The robot proceeds to the scenario \emph{\{location\}}. 
+    \item Two guests engage the robot in a conversation. 
+    \item Each guest asks one or more questions relating to different objects, locations, facilities, refreshments, or activities within the \Arena{}. 
+    \item The robot answers the guests' questions while maintaining attention on the current speaker. 
+    \item The guests may alternate conversational turns throughout the interaction. 
+    \item Follow-up questions may refer to information exchanged earlier in the conversation.     
+    \item The robot must correctly associate questions, responses, and conversational context with the appropriate guest, maintaining separate conversational contexts throughout the interaction.
+    \item The interaction continues through multiple conversational exchanges involving both guests. 
+    \item The robot recognises the end of the interaction and concludes the conversation appropriately. 
+\end{enumerate}
+
+\medskip
+\noindent \textbf{Additional rules and remarks:}
+\begin{enumerate}[nosep] 
+    \item \textbf{Number of guests:} The number of guests required for this scenario is 2. 
+    \item \textbf{Speaker tracking:} The robot should direct responses towards the person currently speaking and appropriately shift attention when conversational ownership changes. 
+    \item \textbf{Dynamic gaze:} The robot should visually attend to the active speaker. Participants may move slightly while speaking to verify attention tracking behaviour. 
+    \item \textbf{Context maintenance:} Information exchanged with one guest should not be incorrectly attributed to another guest. The robot should maintain separate conversational contexts throughout the interaction. 
+    \item \textbf{Conversational memory:} The robot should utilise information provided earlier in the interaction when responding to follow-up questions from either guest. 
+    \item \textbf{Conversation management:} Participants may alternate speaking turns throughout the interaction. The robot should correctly manage changes in speaker and conversational ownership. 
+    \item \textbf{Conversation closure:} The robot should recognise when the interaction has naturally ended. If participants do not explicitly close the interaction, the robot should perform an appropriate closing check before leaving. 
+    \item \textbf{Example interaction:} Guest A may ask where refreshments are available while Guest B asks whether the dining area is open. After receiving initial answers, Guest A may ask a follow-up question such as ``What kinds of drinks are available?'', while Guest B asks ``Where are the available tables located?''.
+\end{enumerate}
