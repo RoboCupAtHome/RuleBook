@@ -14,6 +14,8 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
+* [#1069](https://github.com/RoboCupAtHome/RuleBook/pull/1069) Clarification for penalty application
+  * Generalize the rule so that penalties usually only reduce points scored after the penalty is incurred.
 * [#1068](https://github.com/RoboCupAtHome/RuleBook/pull/1068) Rework **Human Robot Interaction Challenge** into skill-focused tasks
   * Replace the receptionist scenario with three tasks of increasing difficulty: **Social Information Assistant** (Easy), **Social Messenger** (Medium), and **Social Coordinator** (Hard).
   * The robot starts outside the arena; teams declare which tasks the robot will attempt, and in which order, to the TC/OC before the test.
