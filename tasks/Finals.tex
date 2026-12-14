@@ -1,5 +1,10 @@
 \chapter{Finals}\label{test:final}
 
+\noindent\fcolorbox{red}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \textbf{\color{red}Work in progress:} This task is still under development. Its rules, stations, and scoring may change before the competition.
+}}
+\medskip
+
 The competition ends with the Finals on the last day, where the top teams with the highest total score compete.
 
 \section{Scoring}
@@ -15,74 +20,132 @@ There is no maximum score during the Final.
 These demonstrations are carried out in a serialized fashion in one \Arena{}.
 
 \section{Task}
-The robot is asked to maintain the household by cleaning up the arena and assisting people.
+The Finals are a medley of the regular tests.
+Four rooms of the \Arena{} each host a \emph{station} with a short excerpt of one test: \nameref{test:pick-and-place-challenge}, \nameref{test:doing-laundry}, \nameref{test:gpsr}, and the \nameref{test:human-robot-interaction-challenge}.
+The robot freely decides which stations it attends and in which order.
+The goal is to showcase the broad performance of the robot across many different tasks and to give the audience a comprehensive view of its capabilities.\\
 
-\noindent \textbf{Main Goal:} Solve different problems in the arena.\\
+\noindent \textbf{Main Goal:} Score at as many different stations as possible within the time limit.\\
 
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Setup
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection*{Setup}
-The arena is in its default state apart from problems set up for the robot to solve:
 \begin{itemize}
-  \item \textbf{Trash:} Objects on the floor are to be thrown in the trash.
-  \item \textbf{Objects:} Objects that are not in their default location should be returned to their default location (see~\ref{rule:scenario_objects}). 
-  \item \textbf{Persons:} Some persons in the arena will have requests for the robot. They will raise their hand if the robot is in the same room.
-  \item \textbf{Closing Appliances:} The dishwasher door needs to be closed.
-  \item \textbf{Laundry Basket:} The Laundry basket is placed somewhere in the arena and should be moved next to the washing machine.
-  \item \textbf{Welcome Guest:} There is an additional person waiting behind the exit door. The robot must open the door autonomously and welcome the guest. After being welcomed, the person will state their request. The position of this person is known; therefore, no points are awarded for locating them.
-  \item \textbf{Custom Tasks:} Additional reasonable household task.
+  \item \textbf{Locations:}
+  \begin{itemize}
+    \item \textbf{Start location:} The robot starts outside the \Arena{} and enters when the door is opened.
+    \item \textbf{Stations:} Each station is located in a different room:
+    \begin{itemize}[nosep]
+      \item \textbf{Pick and Place:} the kitchen.
+      \item \textbf{Doing Laundry:} the room containing the washing machine.
+      \item \textbf{Human Robot Interaction:} a room assigned by the \OC{}, preferably the living room.
+      \item \textbf{GPSR:} a room assigned by the \OC{}.
+    \end{itemize}
+  \end{itemize}
+  \item \textbf{People:} Two volunteers for the HRI station and an operator for the GPSR station. The referee may be accompanied by one assistant per station.
+  \item \textbf{Arena state:} Apart from the station setups, the \Arena{} is in its nominal configuration.
 \end{itemize}
 
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Stations
+% %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Stations}
+Each station is designed to take approximately the same amount of time and to award approximately the same amount of points for its first completion, when executed well.
+Unless stated otherwise, the rules of the respective test apply at each station, including its human assistance score reductions.
 
-\subsubsection{Custom Tasks}
-\begin{enumerate}[nosep]
-  \item \textbf{Requesting Additional Tasks:} Additional reasonable household tasks may be requested for scoring during the setup day team leader meetings. These tasks must be approved by the \TC{}.
-  \item \textbf{Arena-Specific Tasks:} Depending on the arena setup, specific household chores may be assigned to the robot. Examples include, but are not limited to, window cleaning and picture alignment on the wall.
-  \item \textbf{Team-Supplied Items} If additional items are required to complete a task (e.g.,  watering cans), the requesting team must supply these items.
-  \begin{enumerate}[nosep]
-    \item \textbf{Standardization} These items must be standard household items (e.g., no markers, custom modifications, or specially prepared objects).
-    \item \textbf{Availability} All requested items must be provided and made available to all competitors during the setup days. At least two identical copies of each item must be supplied to ensure equal access.
-  \end{enumerate}
-\end{enumerate}
+\subsubsection*{Pick and Place Station}
+\begin{itemize}[nosep]
+  \item \textbf{Setup:} Three objects are placed on the dining table, to be stored in the cabinet.
+  The cabinet contains objects grouped by category or similarity, as in the \nameref{test:pick-and-place-challenge}.
+  The milk and cereal are placed inside the cabinet next to their respective categories (the milk is closed, the cereal is open).
+  The bowl is placed on a designated surface in the kitchen.
+  \item \textbf{Storing:} The robot stores objects from the dining table in the cabinet, next to similar objects.
+  Objects designated as \emph{difficult} by the \TC{} (e.g., small, heavy, or transparent objects) award a bonus.
+  \item \textbf{Breakfast:} The robot places the bowl on the dining table and pours cereal or milk into it.
+  The breakfast counts as complete once the bowl has been placed and at least one of the two has been poured.
+  Pouring the second item is scored as a repeat.
+\end{itemize}
+
+\subsubsection*{Doing Laundry Station}
+\begin{itemize}[nosep]
+  \item \textbf{Setup:} One T-shirt is laid out flat on the table. A laundry basket containing 2--3 T-shirts is placed next to the table.
+  \item \textbf{Folding:} The robot folds a T-shirt lying on the table. Folding quality is evaluated as in the \nameref{test:doing-laundry} (see~\refapp{app:score-folding}).
+  \item \textbf{Retrieving:} The robot takes a T-shirt out of the basket.
+  \item \textbf{Spreading:} The robot spreads a retrieved T-shirt out on the table. The T-shirt counts as spread out once it lies reasonably flat with only minor wrinkles, ready for folding.
+  \item \textbf{Folded clothes:} Folded T-shirts may be moved to the side of the table, or the robot may request a referee to take them away.
+  \item \textbf{Order:} The robot may perform these steps in any order.
+\end{itemize}
+
+\subsubsection*{Human Robot Interaction Station}
+\begin{itemize}[nosep]
+  \item \textbf{Scenario:} The \emph{Multi-Person Conversation} scenario of the \nameref{test:human-robot-interaction-challenge} is performed.
+  \item \textbf{Information requests:} The guests' questions relate to the room the station is located in.
+  \item \textbf{Repetition:} The station can only be completed once.
+\end{itemize}
+
+\subsubsection*{GPSR Station}
+\begin{itemize}[nosep]
+  \item \textbf{Command:} The robot receives one composite command combining two regular commands from different \textit{Command Categories} (e.g., ``do X and Y'').
+  Commands are generated as described in~\ref{test:gpsr}, but restricted to the room of the station, using a dedicated command generator for the Finals.
+  \item \textbf{Command Categories:} Teams do not select \textit{Command Categories}; all categories that can be executed within the room are available. No \textit{Category Coverage Factor} is applied.
+  \item \textbf{Excluded rewards:} The interleaved task and dynamic command adaptation rewards of the \nameref{test:gpsr} do not apply.
+  \item \textbf{Repetition:} The station can only be completed once.
+\end{itemize}
 
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Procedure
 % %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection*{Procedure}
 \begin{enumerate}[nosep]
-	\item \textbf{Test start:} The robot enters when the arena door is open.
-	\item \textbf{Finding Problems:} The robot has to find problems to solve on its own.
+	\item \textbf{Test start:} The robot enters the \Arena{} when the door is opened.
+	\item \textbf{Stations:} The robot freely decides which stations to attend and in which order.
+	It may leave a station and return to it later.
+	\item \textbf{Test end:} The test ends when the time limit is reached.
 \end{enumerate}
 
 \subsection*{Additional rules and remarks}
 \begin{enumerate}[nosep]
-	\item \textbf{Number of Problems:} The number of problems depends on the arena size the minimum count of generated problems is 8.
-	\item \textbf{Repeating Problem Category:} Solving the same Category of Problem incurs a penalty. 
-	\item \textbf{Solving more:} You can continue solving problems to compensate for penalties.
-	\item \textbf{Partial Scoring:} The main task allows partial scoring (per \emph{solved} problem).
-	\begin{enumerate}[nosep]
-		\item \textbf{Scores:} Score reduction is applied as a percentage depending on the solution.
-		\item \textbf{Penalties:} The Repetition penalty is applied before any partial penalties
-		\item \textbf{Example:} If picking up trash off the floor is valued as 60\% of the solution, then requesting a handover should be a $ 650 \times 0.6 = 390 $ points penalty for the first pick and  $ \left( 650 - 300 \right) \times 0.6 = 210 $ for the second pick.
-	\end{enumerate}
-	\item \textbf{Command Generator:} Problems and commands will be generated using the official command generator\footnote{\url{https://github.com/RoboCupAtHome/CommandGenerator}}. Commands are generated as described in~\ref{test:gpsr}.
-	\item \textbf{Finding People:} Finding a person and stating they need help counts as finding the problem.
-	\item \textbf{Understanding Commands:} The robot must correctly interpret and repeat commands given by people. Correctly repeating the command given by a person counts as partially solving the problem. Commands are issued as described in~\ref{test:gpsr}.
+	\item \textbf{No reset:} Stations are not reset after being completed. Repetitions are only possible as far as the initial station setup allows (e.g., the number of T-shirts in the basket).
+	\item \textbf{Skill decay:} Each scoring line of a station represents a skill.
+	The first time a skill is scored, it awards \SI{100}{\percent} of its points. Each subsequent time it is scored, it awards \SI{25}{\percent} of its points (listed as \emph{repeat} on the score sheet).
+	Penalties attached to a skill decay in the same way (e.g., spilling during a repeated pour is penalized with \SI{25}{\percent} of the spilling penalty).
+	\item \textbf{Decay scope:} The decay only applies within a station. Scoring a similar skill at another station (e.g., picking an object for a GPSR command) does not count as a repetition.
+	\item \textbf{Partial scoring:} Skills are scored individually. Failing one skill of a station does not affect the points of the other skills of that station.
+	\item \textbf{Speech recognition:} Bypassing speech recognition is not permitted at the GPSR station (see~\ref{test:gpsr}).
 \end{enumerate}
 
-
 \subsubsection{The Show Must Go On}
-To ensure a good experience for the audience the teams are allowed to restart the robot without moving the robot to the entrance.
+To ensure a good experience for the audience, teams are allowed to restart the robot at a station instead of moving it to the entrance.
 \begin{enumerate}[nosep]
-  \item All previously collected points will be kept.
-  \item The tasks may be rearranged by the Referee during a restart.
-  \item The restart penalty is only applied if the robot continues scoring afterward.
+  \item \textbf{Restart position:} The robot is placed at the entrance of the room of its current station. The time continues to run.
+  \item \textbf{No limit:} The number of restarts is not limited. Each restart incurs the restart penalty.
+  \item \textbf{No reset:} The station is not reset. All previously collected points are kept.
+  \item \textbf{Interaction stations:} At the HRI and GPSR stations, the interaction may be reattempted from the beginning after a restart. Only the highest-scoring attempt is counted; each reattempt is reduced by all restart penalties incurred before it.
+  \item \textbf{No repetition:} A restart does not count as a repetition of a skill.
+  \item \textbf{Penalty:} The restart penalty is only applied if the robot continues scoring afterward.
 \end{enumerate}
 
 \subsection{Commentator}
 The team will be asked to provide a commentator to explain the robot's behavior and answer questions to produce a better viewing experience for the audience.
 
+\subsection*{OC Instructions}
+During the \SetupDays{}:
+\begin{itemize}[nosep]
+	\item Announce the rooms of the HRI and GPSR stations.
+	\item Announce the dining table, cabinet, and bowl location of the Pick and Place station, and the table used at the Doing Laundry station.
+	\item Announce the objects designated as \emph{difficult}.
+	\item Recruit volunteers for the HRI station.
+\end{itemize}
+
+\subsection*{Referee Instructions}
+Before each run, the referees need to set up all stations:
+\begin{itemize}[nosep]
+	\item \textbf{Pick and Place:} Place three objects on the dining table, the milk and cereal in the cabinet, and the bowl on its designated surface.
+	\item \textbf{Doing Laundry:} Lay out one T-shirt flat on the table and place 2--3 T-shirts in the basket.
+	\item \textbf{HRI:} Brief the two volunteers of the scenario.
+	\item \textbf{GPSR:} Generate the composite command for the station.
+\end{itemize}
 
 \subsection*{Score sheet}
 \input{scoresheets/Finals.tex}

@@ -1,36 +1,49 @@
 \begin{scorelist}[timelimit=10,attempts=1,outstanding=False,continue=False, specialpenbonus=False]
-	\scoreheading{Main Goal (can be repeated unlimited times)}
-	\scoreitem[3]{150}{Find and clearly state an encountered problem}
-		\scorepen{100}{Find repeated problem category}
-		\scorepen{150}{Human Assistance: Asking for location of a problem}
-	\scoreitem[10]{650}{Solve a problem}
-		\scorepen{300}{Solving repeated problem category for the 2nd time}
-		\scorepen{500}{Solving repeated problem category for the 3rd (or more) time}
-		\scorepen{650}{%
-			Instructing a human to perform parts  \\
-			\hspace{3em}of the task will apply a percentage penalty according to \\
-			\hspace{3em}similar scores in other tests.
-		}
-	\scoreitem{0}{%
-		\hspace{1em}Solving only parts of a GPSR command will apply \\
-		\hspace{1em}a percentage penalty according to similar \\
-		\hspace{1em}scores in other tests.
+	\scoreheading{Pick and Place Station}
+	\scoreitem{300}{Store an object in the cabinet next to similar objects}
+		\scoremod[3]{50}{Difficult object}
+	\scoreitem[2]{75}{\hspace{1em}Repeat: store another object}
+	\scoreitem{300}{Place the bowl on the dining table}
+	\scoreitem{200}{Pour cereal or milk into the bowl}
+		\scorepen{100}{Spilling cereal or milk while pouring}
+	\scoreitem{50}{\hspace{1em}Repeat: pour the second item}
+		\scorepen{25}{Spilling cereal or milk while pouring}
+	\scoreitem{200}{Open the milk container without assistance}
+
+	\scoreheading{Doing Laundry Station}
+	\scoreitem{600}{Fold a T-shirt}
+		\scorepen{600}{Quality penalties}
+	\scoreitem[3]{150}{\hspace{1em}Repeat: fold another T-shirt}
+		\scorepen[3]{150}{Quality penalties}
+	\scoreitem{100}{Take a T-shirt out of the basket}
+	\scoreitem[2]{25}{\hspace{1em}Repeat: take another T-shirt}
+	\scoreitem{300}{Spread a T-shirt out flat on the table}
+	\scoreitem[2]{75}{\hspace{1em}Repeat: spread another T-shirt}
+
+	\scoreheading{Human Robot Interaction Station}
+	\scoreitem{1000}{%
+		Multi-Person Conversation scenario \\
+		\hspace{1em}(points of the scenario score sheet $\times 1.25$)
 	}
-	\scoreitem[1]{600}{Moving the laundry basket}
-	\scoreitem[1]{600}{Opening the Door of the Apartment}
-	\scoreitem[1]{300}{Closing the Dishwasher}
-	\scoreitem[1]{00}{Custom:\\ \\}
-	\scoreitem[1]{00}{Custom:\\ \\}
-	\scoreitem[1]{00}{Custom:\\ \\}
+
+	\scoreheading{GPSR Station}
+	\scoreitem{100}{Understand the spoken composite command}
+		\scorepen[2]{20}{Request a rephrasing}
+		\scorepen{20}{Using a custom operator}
+	\scoreitem[2]{450}{Solve one part of the composite command}
+
+	\scoreitem{0}{%
+		\hspace{1em}Human assistance and solving only parts of a skill \\
+		\hspace{1em}apply a percentage penalty according to the \\
+		\hspace{1em}respective test.
+	}
 
 	\scoreheading{Penalties}
-	\penaltyitem[1]{50}{Restart (only applies if the robot continues scoring afterwards)}
+	\penaltyitem{100}{Restart at a station, per restart (only applies if the robot continues scoring afterwards)}
 
 \end{scorelist}
 
 \ifShortScoresheet{}{
 	\textbf{Referee Information:}
-	Note each problem (category, item, location) and mark if they are stated by the robot in remarks
+	Note the order in which the stations are attended and mark every restart in the remarks.
 }%
-
-
