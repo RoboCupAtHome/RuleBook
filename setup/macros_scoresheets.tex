@@ -99,6 +99,9 @@
 %       % These do not contribute to automatic scoring calculation
 %       \scorebonus[multiplier]{score}{Description}
 %       \scorepenalty[multiplier]{score}{Description}
+%       % Prints the sum of the \scoreitem/\scoremod scores since the
+%       % last \scoreheading plus offset (e.g. a scenario total)
+%       \scoresubtotal[offset]{Description}
 %     \end{scorelist}
 % -= End Snippet =-
 %
@@ -142,6 +145,8 @@
 %                        referee scoring when attempts=2
 %   - secondtrycc        String. Caption of the second column for
 %                        referee scoring when attempts=2
+%   - breakable          Boolean. Allows the score list to continue
+%                        on the next page (default=false)
 %
 %
 %
@@ -162,6 +167,7 @@
 %%% Counters / temp. variables %%%%%%%%%%%%%%%%%
 \newcounter{currTestScore}
 \newcounter{currTestScoreTotal}
+\newcounter{currSectionScore}
 \newcounter{currTestScoreTotalWithoutBonus}
 \newcounter{currOutstandingBonus}
 \newcounter{currDataRecordingBonus}
@@ -299,6 +305,7 @@
 		singletrycc = \singleTryColumnCaption,
 		firsttrycc = \firstTryColumnCaption,
 		secondtrycc = \secondTryColumnCaption,
+		breakable = false,
 	},
 	attempts/.estore in = \scorelistAttempts,
 	timelimit/.estore in = \scorelistTimelimit,
@@ -317,6 +324,7 @@
 	singletrycc/.estore in = \scorelistSingleTryCC,
 	firsttrycc/.estore in = \scorelistFirstTryCC,
 	secondtrycc/.estore in = \scorelistSecondTryCC,
+	breakable/.estore in = \scorelistBreakable,
 }
 
 \makeatletter%
@@ -337,6 +345,7 @@
 	% init variables %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\setcounter{currTestScore}{0}
+	\setcounter{currSectionScore}{0}
 	\setcounter{currOutstandingBonus}{\scorelistOutstandingBonus}
 	\setcounter{currDataRecordingBonus}{\scorelistDataRecordingBonus}
 
@@ -346,6 +355,7 @@
 
 	% heading %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\newcommand{\scoreheading}[1]{%
+		\setcounter{currSectionScore}{0}%
 		\ifShortScoresheet{%
 			\xdef\@scoreheadingcolspan{2}%
 		}{%
@@ -358,6 +368,7 @@
 	\newcommand{\scoreitem}[3][1]{%
 		\ifthenelse{ ##2 > 0 }{%
 			\addtocounter{currTestScore}{ ##2 * ##1 }%
+			\addtocounter{currSectionScore}{ ##2 * ##1 }%
 		}{}%
 		%
 		\@scoreitem[##1]{##2}{##3}%
@@ -366,9 +377,16 @@
 	\newcommand{\scoremod}[3][1]{%
 		\ifthenelse{ ##2 > 0 }{%
 			\addtocounter{currTestScore}{ ##2 * ##1 }%
+			\addtocounter{currSectionScore}{ ##2 * ##1 }%
 		}{}%
 		%
 		\@scoremod[##1]{+##2}{##3}%
+	}
+
+	% sum of the scores since the last \scoreheading plus offset,
+	% not added to the total
+	\newcommand{\scoresubtotal}[2][0]{%
+		\@scoreitem{\the\numexpr\value{currSectionScore}+##1\relax}{##2}%
 	}
 
 	\newcommand{\penaltyitem}[3][1]{%
@@ -512,7 +530,8 @@
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\vspace{0.8 em}%
 	\noindent%
-	\begin{tabularx}{\textwidth}{ @{}X @{}r *{\scorelistAttempts}{c}}
+	% table content, shared by the fixed and breakable tables
+	\def\@scorelistcontent{%
 		\textbf{\scorelistFirstColCaption} &%
 		\textbf{\scorelistSecondColCaption}%
 		\ifShortScoresheet{}{&\attemptHeadings{\scorelistAttempts}}
@@ -597,7 +616,12 @@
 	\scorePerTry
 	\scoreTotal
 
-	\end{tabularx}
+	}%
+	\ifthenelse{\equal{\scorelistBreakable}{true}}{%
+		\begin{xltabular}{\textwidth}{ @{}X @{}r *{\scorelistAttempts}{c}}\@scorelistcontent\end{xltabular}%
+	}{%
+		\begin{tabularx}{\textwidth}{ @{}X @{}r *{\scorelistAttempts}{c}}\@scorelistcontent\end{tabularx}%
+	}%
 }
 \makeatother%
 
