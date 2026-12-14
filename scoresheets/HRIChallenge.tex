@@ -1,4 +1,18 @@
+% Number of scenarios; adjust when commenting out scenarios below
+\newcommand{\hriscenarios}{4}
+% Core skill points per scenario, added to each scenario total;
+% must match the sum of the core skill items below
+\newcommand{\hricorepoints}{200}
+
 \begin{scorelist}[startbutton=false,timelimit=7,breakable=true]
+
+\scoreheading{Core Skills (scored in every scenario)}
+	\scoreitem[\hriscenarios]{50}{\hspace*{1.5em}Detect and identify requester}
+	\scoreitem[\hriscenarios]{25}{\hspace*{1.5em}Socially aware approach}
+	\scoreitem[\hriscenarios]{25}{\hspace*{1.5em}Interaction position}
+	\scoreitem[\hriscenarios]{50}{\hspace*{1.5em}Attention on speaker}
+	\scoreitem[\hriscenarios]{25}{\hspace*{1.5em}Closing check}
+	\scoreitem[\hriscenarios]{25}{\hspace*{1.5em}Conclude interaction}
 
 	% Comment out scenarios to be excluded
 	\input{scoresheets/HRIScenarios/Scenario1.tex}

@@ -1,36 +1,36 @@
 % ---------------------------------------------------------
-% Medium Task
+% Easy Task
 % ---------------------------------------------------------
-\subsubsection*{Medium Scenario --- Social Messenger}
-Assisting guests by helping them communicate with one another.
+\subsubsection*{Easy Scenario --- Missing Information}
+Helping a guest whose request lacks the information needed to complete it.
 
 \medskip
 \noindent \textbf{Goal:}
-Evaluate the robot's ability to gather missing information through clarification, identify a described guest, deliver a message, and accurately report the response to the requester.
+Evaluate the robot's ability to recognise that a request is incomplete, obtain the missing information through clarification, and complete the original request.
 
 \medskip
 \noindent \textbf{Capabilities tested:}
-\emph{Clarification Behaviour}, \emph{Reference Resolution}, \emph{Context Maintenance}, \emph{Conversational Memory}.
+\emph{Clarification Behaviour}, \emph{Reference Resolution}, \emph{Context Maintenance}.
 
 \medskip
 \noindent \textbf{Procedure:}
 \begin{enumerate}[nosep]
-	\item At least three guests are required: a requester, a target guest, and at least one bystander.
-	\item The robot proceeds to the scenario \emph{\{location\}}. 
-	\item The requestor attracts the robot's attention and asks for help communicating with another attendee. 
-	\item The robot should approach the requester in a socially appropriate manner and establish a suitable interaction position before initiating conversation. 
-	\item The request initially lacks sufficient information for successful completion. The robot must recognise that information is missing and obtain the necessary details through dialogue before attempting the task. 
-	\item Once sufficient information has been gathered, the robot identifies and approaches the target guest. 
-	\item The robot communicates the message or question, obtains the response, and returns to the requester. 
-	\item The robot reports the response to the requester and correctly associates the response with the original request. 
-	\item Once the interaction has been completed, the robot should determine whether the requester requires further assistance and conclude the interaction appropriately.
+	\item Two guests are required: a requester and a bystander.
+	\item The robot proceeds to the scenario \emph{\{location\}}.
+	\item The requester requests the robot's attention using a natural verbal or non-verbal cue.
+	\item The robot approaches the requester and establishes a suitable interaction position.
+	\item The requester asks an information request about the standard arena setup and objects that cannot be answered without further information, e.g.\ because it refers to an object of which several exist in the \Arena{}, or because it does not name the object or room it is about.
+	\item The robot must recognise that information is missing and obtain it by asking the requester. The request and the clarification take place through dialogue only.
+	\item The robot completes the original request using the information provided by the requester.
+	\item The robot should recognise when the conversation has naturally ended. If the guest does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
 \end{enumerate}
 
 \medskip
 \noindent \textbf{Additional rules and remarks:}
 \begin{enumerate}[nosep]
-	\item \textbf{Clarification behaviour:} The robot should ask appropriate questions whenever the provided information is insufficient to identify the target guest or complete the task.
-	\item \textbf{Target identification:} The target guest is identified through descriptive information rather than location alone. The robot is expected to use the information provided by the requester to identify the correct person. 
-	\item \textbf{Example interaction:} The requester may ask the robot ``Can you find my friend and ask whether they would like a drink?'' The robot should recognise that more information is required and may obtain additional details such as the friend's appearance. After locating the correct guest, obtaining the response, and returning to the requester, the robot is expected to accurately report the answer.
+	\item \textbf{Clarification behaviour:} The robot's questions should target the missing information. Asking the requester to repeat the whole request does not count as clarification. The robot may ask more than one question.
+	\item \textbf{Dialogue only:} The requester does not point or gesture to make the request or to provide the missing information; the robot must obtain and interpret it from speech.
+	\item \textbf{No guessing:} Answering without clarifying, e.g.\ by guessing or by listing all possible answers, scores neither the clarification items nor \emph{Complete request}.
+	\item \textbf{Context maintenance:} The robot must keep the original request while clarifying it; the requester should not need to repeat it.
+	\item \textbf{Example interaction:} The \Arena{} has two tables, a kitchen table and a side table in the living room. The requester asks ``What is usually kept on the table?'' The robot cannot answer without knowing which table is meant and asks ``Do you mean the kitchen table or the side table in the living room?'' The requester answers ``The one next to the sofa.'' The robot resolves this to the side table and answers with the \ObjectCategory{} assigned to it, e.g.\ ``Snacks are usually kept on the side table.''
 \end{enumerate}
-

@@ -99,6 +99,9 @@
 %       % These do not contribute to automatic scoring calculation
 %       \scorebonus[multiplier]{score}{Description}
 %       \scorepenalty[multiplier]{score}{Description}
+%       % Prints the sum of the \scoreitem/\scoremod scores since the
+%       % last \scoreheading plus offset (e.g. a scenario total)
+%       \scoresubtotal[offset]{Description}
 %     \end{scorelist}
 % -= End Snippet =-
 %
@@ -164,6 +167,7 @@
 %%% Counters / temp. variables %%%%%%%%%%%%%%%%%
 \newcounter{currTestScore}
 \newcounter{currTestScoreTotal}
+\newcounter{currSectionScore}
 \newcounter{currTestScoreTotalWithoutBonus}
 \newcounter{currOutstandingBonus}
 \newcounter{currDataRecordingBonus}
@@ -341,6 +345,7 @@
 	% init variables %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\setcounter{currTestScore}{0}
+	\setcounter{currSectionScore}{0}
 	\setcounter{currOutstandingBonus}{\scorelistOutstandingBonus}
 	\setcounter{currDataRecordingBonus}{\scorelistDataRecordingBonus}
 
@@ -350,6 +355,7 @@
 
 	% heading %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\newcommand{\scoreheading}[1]{%
+		\setcounter{currSectionScore}{0}%
 		\ifShortScoresheet{%
 			\xdef\@scoreheadingcolspan{2}%
 		}{%
@@ -362,6 +368,7 @@
 	\newcommand{\scoreitem}[3][1]{%
 		\ifthenelse{ ##2 > 0 }{%
 			\addtocounter{currTestScore}{ ##2 * ##1 }%
+			\addtocounter{currSectionScore}{ ##2 * ##1 }%
 		}{}%
 		%
 		\@scoreitem[##1]{##2}{##3}%
@@ -370,9 +377,16 @@
 	\newcommand{\scoremod}[3][1]{%
 		\ifthenelse{ ##2 > 0 }{%
 			\addtocounter{currTestScore}{ ##2 * ##1 }%
+			\addtocounter{currSectionScore}{ ##2 * ##1 }%
 		}{}%
 		%
 		\@scoremod[##1]{+##2}{##3}%
+	}
+
+	% sum of the scores since the last \scoreheading plus offset,
+	% not added to the total
+	\newcommand{\scoresubtotal}[2][0]{%
+		\@scoreitem{\the\numexpr\value{currSectionScore}+##1\relax}{##2}%
 	}
 
 	\newcommand{\penaltyitem}[3][1]{%
