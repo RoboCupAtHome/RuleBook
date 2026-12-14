@@ -142,6 +142,8 @@
 %                        referee scoring when attempts=2
 %   - secondtrycc        String. Caption of the second column for
 %                        referee scoring when attempts=2
+%   - breakable          Boolean. Allows the score list to continue
+%                        on the next page (default=false)
 %
 %
 %
@@ -299,6 +301,7 @@
 		singletrycc = \singleTryColumnCaption,
 		firsttrycc = \firstTryColumnCaption,
 		secondtrycc = \secondTryColumnCaption,
+		breakable = false,
 	},
 	attempts/.estore in = \scorelistAttempts,
 	timelimit/.estore in = \scorelistTimelimit,
@@ -317,6 +320,7 @@
 	singletrycc/.estore in = \scorelistSingleTryCC,
 	firsttrycc/.estore in = \scorelistFirstTryCC,
 	secondtrycc/.estore in = \scorelistSecondTryCC,
+	breakable/.estore in = \scorelistBreakable,
 }
 
 \makeatletter%
@@ -512,7 +516,8 @@
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	\vspace{0.8 em}%
 	\noindent%
-	\begin{tabularx}{\textwidth}{ @{}X @{}r *{\scorelistAttempts}{c}}
+	% table content, shared by the fixed and breakable tables
+	\def\@scorelistcontent{%
 		\textbf{\scorelistFirstColCaption} &%
 		\textbf{\scorelistSecondColCaption}%
 		\ifShortScoresheet{}{&\attemptHeadings{\scorelistAttempts}}
@@ -597,7 +602,12 @@
 	\scorePerTry
 	\scoreTotal
 
-	\end{tabularx}
+	}%
+	\ifthenelse{\equal{\scorelistBreakable}{true}}{%
+		\begin{xltabular}{\textwidth}{ @{}X @{}r *{\scorelistAttempts}{c}}\@scorelistcontent\end{xltabular}%
+	}{%
+		\begin{tabularx}{\textwidth}{ @{}X @{}r *{\scorelistAttempts}{c}}\@scorelistcontent\end{tabularx}%
+	}%
 }
 \makeatother%
 
