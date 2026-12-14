@@ -8,9 +8,8 @@ In this section, the \Arena{} and its contents are described, including the furn
 The \RoboCup\AtHome\Arena{} is a realistic home setting (an apartment) composed of interconnected rooms.
 The minimal configuration consists of:
 \begin{itemize}
-	\item a living room,
-	\item a kitchen
-	\item two additional rooms (e.g., bedroom, office, dining room, laundry room, foyer, childrens room).
+	\item a kitchen,
+	\item three additional rooms (e.g., living room, laundry room, office, bedroom, dining room, foyer, childrens room).
 \end{itemize}
 There are three competition arenas.
 
@@ -28,7 +27,7 @@ The indoor home setting will be surrounded by high and low \Term{walls}{Arena wa
 	\item \textbf{Walls:} Walls are fixed and cannot be modified during the competition. The minimum wall height is \SI{60}{\centi\meter}; a maximum height is not specified, but must allow the audience to view the competition.
 	\item \textbf{Doors:} Rooms are connected by doors (at least one). All doors have handles, not knobs, and can be closed at any time.
 	It is expected that robots can open these doors or find alternative paths around them.
-	Doors must meet minimum accessibility requirements, with a recommended width of \SI{915}{\milli\meter}.
+	Doors have a minimum width of \SI{90}{\centi\meter}.
 	\item \textbf{Floor:} The floor and doorways are even, so there are no major steps or stairs. Minor variations, such as carpets, floor transitions, and small gaps (especially at doorways), can be expected.
 	\item \textbf{Appearance:} The floor and walls are mostly monochromatic, but may have textures like carpets or posters on walls.
 \end{enumerate}
@@ -180,16 +179,15 @@ Predefined names are announced during the \SetupDays{} (see~\refsec{chap:setup_a
 
 For wireless communication, an \ArenaNetwork{} is provided.
 The actual infrastructure depends on the local organization.
-Reliability and performance of the network are not guaranteed, so robots are expected to be able to function without it.
+Reliability and performance of the network and its Internet connection (e.g., bandwidth, latency) are not guaranteed, so robots are expected to be able to function without it.
 
 The following rules apply:
 \begin{itemize}
+	\item Each \Arena{} has its own \ArenaNetwork{}, which is connected to the Internet.
 	\item Only the \ArenaNetwork{} can be used during tests.
-	\item Only the active team in a task is allowed can use the \ArenaNetwork{}.
-	\item The \ArenaNetwork{} provides one Virtual Local Area Network (VLAN) per team.
-	\item Each VLAN has its own SSID and password.
-	\item VLAN traffic is isolated from others teams.
-	\item Each VLAN is also connected to the Internet.
+	\item Only the active team may use the \ArenaNetwork{}.
+	\item Each team receives its own credentials for the \ArenaNetwork{} during the \SetupDays{}: a password for the wireless network, and a username and password for the IEEE~802.1X-secured Ethernet cable in the \ECRA{} (see~\refsec{rule:robot_external_devices}).
+	\item The traffic of each team is isolated from other teams.
 \end{itemize}
 
 Teams broadcasting unauthorized wireless networks will be disqualified.
