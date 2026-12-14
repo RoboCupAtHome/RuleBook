@@ -14,6 +14,12 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
+* [#1071](https://github.com/RoboCupAtHome/RuleBook/pull/1071) Rework **Finals** into a medley of the regular tests
+  * Four rooms each host a station with an excerpt of **Pick and Place**, **Doing Laundry**, **GPSR**, and the **Human Robot Interaction Challenge**. The robot freely chooses which stations to attend and in which order.
+  * Stations are balanced to award roughly the same points and take roughly the same time for their first completion.
+  * Repeating a skill within a station awards only 25% of its points, to reward showing a broad range of capabilities.
+  * The show must go on rule now restarts the robot at its current station; restarts are unlimited, each incurring a penalty, and HRI and GPSR interactions may be reattempted, keeping the best attempt.
+
 * [#1069](https://github.com/RoboCupAtHome/RuleBook/pull/1069) Clarification for penalty application
   * Generalize the rule so that penalties usually only reduce points scored after the penalty is incurred.
 * [#1064](https://github.com/RoboCupAtHome/RuleBook/pull/1064) Update **GPSR** with command category selection and revised scoring
