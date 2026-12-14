@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
-* [#XXXX](https://github.com/RoboCupAtHome/RuleBook/pull/XXXX) Rework **Finals** into a medley of the regular tests
+* [#1071](https://github.com/RoboCupAtHome/RuleBook/pull/1071) Rework **Finals** into a medley of the regular tests
   * Four rooms each host a station with an excerpt of **Pick and Place**, **Doing Laundry**, **GPSR**, and the **Human Robot Interaction Challenge**. The robot freely chooses which stations to attend and in which order.
   * Stations are balanced to award roughly the same points and take roughly the same time for their first completion.
   * Repeating a skill within a station awards only 25% of its points, to reward showing a broad range of capabilities.
