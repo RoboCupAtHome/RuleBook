@@ -2,11 +2,11 @@
 % Easy Task
 % ---------------------------------------------------------
 \subsubsection*{Easy Scenario --- Missing Information}
-Helping a guest whose request lacks the information needed to complete it.
+Helping a guest whose question lacks the information needed to answer it.
 
 \medskip
 \noindent \textbf{Goal:}
-Evaluate the robot's ability to recognise that a request is incomplete, obtain the missing information through clarification, and complete the original request.
+Evaluate the robot's ability to recognise that a question is incomplete, obtain the missing information through clarification, and answer it correctly.
 
 \medskip
 \noindent \textbf{Capabilities tested:}
@@ -19,18 +19,19 @@ Evaluate the robot's ability to recognise that a request is incomplete, obtain t
 	\item The robot proceeds to the scenario \emph{\{location\}}.
 	\item The requester requests the robot's attention using a natural verbal or non-verbal cue.
 	\item The robot approaches the requester and establishes a suitable interaction position.
-	\item The requester asks an information request about the standard arena setup and objects that cannot be answered without further information, e.g.\ because it refers to an object of which several exist in the \Arena{}, or because it does not name the object or room it is about.
-	\item The robot must recognise that information is missing and obtain it by asking the requester. The request and the clarification take place through dialogue only.
-	\item The robot completes the original request using the information provided by the requester.
-	\item The robot should recognise when the conversation has naturally ended. If the guest does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
+	\item The requester asks a question about the standard arena setup that cannot be answered without further information, e.g.\ because it refers to an object of which several exist in the \Arena{}, or because it does not name the object or room it is about.
+	\item The robot must recognise that the question is ambiguous or incomplete and state what information is missing, e.g.\ ``There are two tables in the arena.''
+	\item The robot obtains the missing information by asking the requester.
+	\item The robot answers the original question using the information provided by the requester.
+	\item The robot should recognise when the conversation has naturally ended. If the requester does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
 \end{enumerate}
 
 \medskip
 \noindent \textbf{Additional rules and remarks:}
 \begin{enumerate}[nosep]
-	\item \textbf{Clarification behaviour:} The robot's questions should target the missing information. Asking the requester to repeat the whole request does not count as clarification. The robot may ask more than one question.
-	\item \textbf{Dialogue only:} The requester does not point or gesture to make the request or to provide the missing information; the robot must obtain and interpret it from speech.
-	\item \textbf{No guessing:} Answering without clarifying, e.g.\ by guessing or by listing all possible answers, scores neither the clarification items nor \emph{Complete request}.
-	\item \textbf{Context maintenance:} The robot must keep the original request while clarifying it; the requester should not need to repeat it.
-	\item \textbf{Example interaction:} The \Arena{} has two tables, a kitchen table and a side table in the living room. The requester asks ``What is usually kept on the table?'' The robot cannot answer without knowing which table is meant and asks ``Do you mean the kitchen table or the side table in the living room?'' The requester answers ``The one next to the sofa.'' The robot resolves this to the side table and answers with the \ObjectCategory{} assigned to it, e.g.\ ``Snacks are usually kept on the side table.''
+	\item \textbf{Clarification behaviour:} The robot's questions should target the missing information. Asking the requester to repeat the whole question does not count as clarification. The robot may ask more than one question.
+	\item \textbf{Dialogue only:} The requester does not point or gesture to provide the missing information; the robot must obtain and interpret it from speech.
+	\item \textbf{No guessing:} Answering without clarifying, e.g.\ by guessing or by listing all possible answers, scores none of the scenario items.
+	\item \textbf{Context maintenance:} The robot must keep the original question while clarifying it; the requester should not need to repeat it.
+	\item \textbf{Example interaction:} The \Arena{} has two tables, a kitchen table and a side table in the living room. The requester asks ``What is usually kept on the table?''. The robot cannot answer without knowing which table is meant. It says ``There are two tables in the arena.'' and asks ``Do you mean the kitchen table or the side table in the living room?''. The requester answers ``The one next to the sofa.'' The robot resolves this to the side table and answers with the \ObjectCategory{} assigned to it, e.g.\ ``Snacks are usually kept on the side table.''
 \end{enumerate}
