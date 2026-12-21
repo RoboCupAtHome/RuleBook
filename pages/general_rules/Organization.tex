@@ -12,9 +12,8 @@ The competition consists of a series of tasks, repeated on each competition day,
 	\item \textbf{Tasks:}
 	Teams compete in a set of tasks that evaluate different robot abilities.
 	Each task is repeated on multiple competition days, giving teams more than one opportunity to attempt it.
-	For ranking purposes, the \emph{best score} obtained in each task is considered.
 
-	\item \textbf{\FINAL:} The top teams, namely the ones with the highest overall score, advance to the \FINAL{}.
+	\item \textbf{\FINAL:} The top teams, namely the ones with the highest \emph{Tests score}, advance to the \FINAL{}.
 	The final round features a single integrated task that tests all abilities evaluated throughout the competition.
 	The number of teams advancing to the \FINAL{} is determined by the total number of participating teams, as follows:
 	\begin{itemize}
@@ -109,19 +108,26 @@ In cases where there is no significant score difference between teams, the \TC{}
 
 \noindent Note that the actual allocation of blocks will be announced by the \OC{} during the \SetupDays{} (see Table~\ref{tbl:schedule}).
 
-\subsection{Scoring System}\label{rule:score_system}
+\subsection{Task Scoring Rules}\label{rule:score_system}
 
 The scoring system evaluates robot performance based on task completion. Some objectives include optional modifiers and penalties. Modifiers apply only to the specific objective and cannot reduce its score below zero.
 
 The scoring system has the following constraints:
 \begin{enumerate}
-    \item \textbf{\FINAL:} The final score is normalized.
     \item \textbf{Minimum score:} The minimum total score per test is \scoring{0 points}.
     While teams generally cannot receive negative points, special penalties may result in a total score below zero. Specifically, penalties can be applied for not attending a test (see~\refsec{rule:not_attending}) or for extraordinary violations (see~\refsec{rule:extraordinary_penalties}).
+    \item \textbf{Application of penalties:} Unless explicitly specified otherwise, penalties associated with a specific scoring item shall only affect the score of that item.
+    General penalties are normally deducted from points awarded for scoring items achieved after the penalty was incurred. Previously earned points shall not be reduced retroactively. The referee may impose penalties that affect the overall score or are applied independently of individual scoring items, where explicitly provided for by the rules or warranted by the circumstances.
 \end{enumerate}
 
-\subsubsection{Application of Penalties}
+\subsection{Competition Scores and Ranking}\label{rule:competition_scores}
 
-Unless explicitly specified otherwise, penalties associated with a specific scoring item shall only affect the score of that item.
+The scores used to determine advancement to the Finals and the final ranking are defined as follows:
+\begin{itemize}
+	\item \textbf{Task score:} The score obtained by a team in one attempt of a task.
+	\item \textbf{Tests score:} The sum of the best Task score obtained by the team in each regular task. Only the best attempt of each task is considered.
+	\item \textbf{Finals score:} The score obtained by the team in the \nameref{test:final}. For teams that do not advance to the Finals, the Finals score is zero.
+	\item \textbf{Total score:} The sum of the Tests score and the Finals score.
+\end{itemize}
 
-General penalties are normally deducted from points awarded for scoring items achieved after the penalty was incurred. Previously earned points shall not be reduced retroactively. The referee may impose penalties that affect the overall score or are applied independently of individual scoring items, where explicitly provided for by the rules or warranted by the circumstances.
+The Total score determines the final ranking of the competition. The team with the highest Total score is ranked first and is the winner of the competition, followed by the teams with the next-highest Total scores. \textbf{Tie-break:} If two or more teams have the same Total score, the team with the higher Finals score is ranked higher.

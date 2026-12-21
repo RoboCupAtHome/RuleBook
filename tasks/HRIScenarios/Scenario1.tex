@@ -1,0 +1,35 @@
+% ---------------------------------------------------------
+% Easy Task
+% ---------------------------------------------------------
+\subsubsection*{Easy Scenario --- Social Information Assistant}
+Providing information and assistance to attendees during a social event.
+
+\medskip
+\noindent \textbf{Goal:}
+Evaluate the robot's ability to recognise a request for assistance, approach the requester, establish a functional interaction position, engage in a short conversation, and conclude it appropriately.
+
+\medskip
+\noindent \textbf{Capabilities tested:}
+\emph{Engagement Detection}, \emph{Requester Identification}, \emph{Social Navigation}, \emph{Dynamic Gaze}, \emph{Speaker Tracking}, \emph{Conversation Closure}.
+
+\medskip
+\noindent \textbf{Procedure:}
+\begin{enumerate}[nosep]
+	\item Two guests are required: a requester and a bystander.
+	\item The robot proceeds to the scenario \emph{\{location\}}. 
+	\item One guest requires assistance obtaining information and requests the robot's attention using a natural verbal or non-verbal cue. Examples include waving, calling the robot, or raising a hand. The specific cue is not announced beforehand.
+	\item The robot must recognise the request for attention, identify the requester, approach the correct guest, establish a suitable interaction position, i.e. a position that allows natural conversation without requiring the guest to significantly reposition themselves, and engage in conversation. 
+	\item During the interaction, the robot should direct its attention towards the guest. The guest may move slightly while speaking to verify attention tracking behaviour. 
+	\item The guest will ask an information request about the standard arena setup and objects e.g. ``What furniture is in the kitchen?'' or ``Where can I find the drinks?'' The emphasis is on natural conversational interaction rather than general knowledge recall.
+	\item The robot answers the request. If the request involves a location, the robot does not need to accompany the guest there.
+	\item The robot should recognise when the conversation has naturally ended. If the guest does not explicitly close the interaction, the robot should perform an appropriate closing check before leaving.
+\end{enumerate}
+
+\medskip
+\noindent \textbf{Additional rules and remarks:}
+\begin{enumerate}[nosep]	
+	\item \textbf{Social navigation:} Additional bystanders may be present in the room or on the route to the next scenario. The robot should navigate appropriately around them and only engage with the person requesting assistance.
+	\item \textbf{Example interaction:} One guest waves to attract the robot's attention and asks ``Where can I find the drinks'' The robot is expected to identify the requester, approach appropriately, provide information, determine whether any further assistance is required, and conclude the interaction naturally.
+\end{enumerate}
+
+

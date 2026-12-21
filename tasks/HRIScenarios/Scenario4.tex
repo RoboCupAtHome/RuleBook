@@ -1,0 +1,36 @@
+% ---------------------------------------------------------
+% Hard Task
+% ---------------------------------------------------------
+\subsubsection*{Hard Scenario --- Multi-Person Conversation}
+Managing a conversation involving two guests while maintaining separate conversational contexts.
+
+\medskip
+\noindent \textbf{Goal:}
+Evaluate the robot's ability to hold a conversation with two guests, track who is speaking, keep each guest's questions and answers separate, and use earlier information to answer follow-up questions.
+
+\medskip
+\noindent \textbf{Capabilities tested:}
+\emph{Context Maintenance}, \emph{Conversational Memory}, \emph{Conversation Management}, \emph{Multi-Person Interaction}.
+
+\medskip
+\noindent \textbf{Procedure:}
+\begin{enumerate}[nosep] 
+    \item Two guests are required. 
+    \item The robot proceeds to the scenario \emph{\{location\}}. 
+    \item One guest attracts the robot's attention and starts a conversation.
+    \item The second guest joins the conversation. 
+    \item Each guest asks one or more questions relating to different objects, locations, facilities, refreshments, or activities within the \Arena{}. 
+    \item The robot answers the guests' questions while maintaining attention on the current speaker. 
+    \item The guests take turns asking questions throughout the interaction. 
+    \item Follow-up questions may refer to information exchanged earlier in the conversation.     
+    \item The robot must correctly associate questions, responses, and conversational context with the appropriate guest, maintaining separate conversational contexts throughout the interaction.
+    \item The robot recognises the end of the interaction and concludes the conversation appropriately. 
+\end{enumerate}
+
+\medskip
+\noindent \textbf{Additional rules and remarks:}
+\begin{enumerate}[nosep] 
+    \item \textbf{Dynamic gaze:} The robot should visually attend to the active speaker. Guests may move slightly while speaking to verify attention tracking behaviour. 
+    \item \textbf{Conversational memory:} The robot should use information provided earlier in the interaction when responding to follow-up questions from either guest. 
+    \item \textbf{Example interaction:} Guest A asks ``Where can I get a drink?'' and Guest B asks ``Where is the TV?''. Guest A then asks ``Is it far from here?''. The robot is expected to answer in relation to the drinks, not the TV.
+\end{enumerate}
