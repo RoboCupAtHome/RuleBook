@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file.
 ## Rulebook [Current Draft]
 
 * [#1078](https://github.com/RoboCupAtHome/RuleBook/pull/1078) Update the **Total score** calculation
-  * The Total score is now the sum of the Tests score and the Finals score, replacing the previous 50/50 weighting.
+  * The Total score is now calculated as the sum of the Tests score and the Finals score. The previous explicit 50/50 weighting system has been removed. The Finals scoresheet is calibrated so that a strong Finals performance contributes a score broadly comparable to the combined score from the four regular tasks, preserving a balanced influence without imposing a fixed weighting.
   * Teams that do not advance to the Finals receive a Finals score of zero. Ties are resolved in favor of the team with the higher Finals score.
 * [#1071](https://github.com/RoboCupAtHome/RuleBook/pull/1071) Rework **Finals** into a medley of the regular tests
   * Four rooms each host a station with an excerpt of **Pick and Place**, **Doing Laundry**, **GPSR**, and the **Human Robot Interaction Challenge**. The robot freely chooses which stations to attend and in which order.
