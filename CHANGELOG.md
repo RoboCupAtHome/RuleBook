@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
-* [#TBD](https://github.com/RoboCupAtHome/RuleBook/pull/TBD) Rename the **Emergency Stop Button** to **Protective Stop Button** ([#1058](https://github.com/RoboCupAtHome/RuleBook/issues/1058))
+* [#1079](https://github.com/RoboCupAtHome/RuleBook/pull/1079) Rename the **Emergency Stop Button** to **Protective Stop Button** ([#1058](https://github.com/RoboCupAtHome/RuleBook/issues/1058))
   * The robot must stop as soon as possible in a safe manner: hold its position, release torque in a controlled way, or move into a safe pose and then stop.
   * The protective stop must not depend on the robot's high-level software.
   * Protective stop buttons are black. An additional red **Power-Cut Stop** button is recommended as a last resort.
