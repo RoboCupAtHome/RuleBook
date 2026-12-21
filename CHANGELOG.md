@@ -14,6 +14,11 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
+* [#1079](https://github.com/RoboCupAtHome/RuleBook/pull/1079) Rename the **Emergency Stop Button** to **Protective Stop Button** ([#1058](https://github.com/RoboCupAtHome/RuleBook/issues/1058))
+  * The robot must stop as soon as possible in a safe manner: hold its position, release torque in a controlled way, or move into a safe pose and then stop.
+  * The protective stop must not depend on the robot's high-level software.
+  * Protective stop buttons are black. An additional red **Power-Cut Stop** button is recommended as a last resort.
+
 * [#1071](https://github.com/RoboCupAtHome/RuleBook/pull/1071) Rework **Finals** into a medley of the regular tests
   * Four rooms each host a station with an excerpt of **Pick and Place**, **Doing Laundry**, **GPSR**, and the **Human Robot Interaction Challenge**. The robot freely chooses which stations to attend and in which order.
   * Stations are balanced to award roughly the same points and take roughly the same time for their first completion.
