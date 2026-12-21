@@ -32,13 +32,22 @@ The compliance with these rules will be verified during \RobotInspection{} (see 
 	The robot must be transportable by the team members in a way that is both quick and easy.
 \end{enumerate}
 
-\subsubsection{Emergency Stop Button}\label{rule:robots_emergency_button}
+\subsubsection{Protective Stop Button}\label{rule:robots_protective_stop}
 
 \begin{enumerate}
-	\item \textbf{Accessibility and visibility:} Each robot must have an easily accessible and visible \EmergencyStop{} button.
-	\item \textbf{Color:} \EmergencyStop{} buttons must be colored red and must be the only red buttons on the robot.
-	The \TC{} may ask the team to tape over or remove any other red buttons present on the robot.
-	\item \textbf{Robot behavior:} When an \EmergencyStop{} button is pressed, the robot and all its parts must stop moving immediately.
+	\item \textbf{Accessibility and visibility:} Each robot must have an easily accessible and visible \ProtectiveStop{} button.
+	\item \textbf{Color:} \ProtectiveStop{} buttons must be colored black.
+	Red buttons are reserved for the \PowerStop{} button (see~\refsec{rule:robots_power_stop}); the \TC{} may ask the team to tape over or remove any other red buttons present on the robot.
+	\item \textbf{Robot behavior:} When a \ProtectiveStop{} button is pressed, the robot and all its parts must stop moving as soon as possible in a safe manner, avoiding damage to people, the robot, and the environment.
+	The robot may hold its position, release torque in a controlled way, or first move slowly into a safe pose (e.g.\ a humanoid crouching) and then stop.
+	\item \textbf{Independence:} The \ProtectiveStop{} must not depend on the robot's high-level software.
+\end{enumerate}
+
+\subsubsection{Power-Cut Stop Button}\label{rule:robots_power_stop}
+
+\begin{enumerate}
+	\item \textbf{Recommendation:} An additional \PowerStop{} button that cuts the power to all actuators is recommended as a last resort. It is optional.
+	\item \textbf{Color and inspection:} It must be colored red, and the team must inform the \TC{} about it during the \RobotInspection{}.
 \end{enumerate}
 
 \subsubsection{Start Button}\label{rule:start_button}
@@ -46,7 +55,7 @@ The compliance with these rules will be verified during \RobotInspection{} (see 
 \begin{enumerate}
 	\item \textbf{Requirements:} As explained in~\refsec{rule:start_signal}, teams that cannot perform the default start signal (opening the door) must provide a \StartButton{} that can be used to start tests.
 	Teams must inform the TC in advance of any test that involves a start signal, including the \RobotInspection{}.
-	\item \textbf{Definition:} The \StartButton{} can be any \enquote{one-button procedure} that is easy for a referee to execute, such as releasing the \EmergencyStop{}, pressing a green button, or using a software button in a graphical user interface.
+	\item \textbf{Definition:} The \StartButton{} can be any \enquote{one-button procedure} that is easy for a referee to execute, such as releasing the \ProtectiveStop{}, pressing a green button, or using a software button in a graphical user interface.
 \end{enumerate}
 
 \noindent\textbf{Note:} All robot requirements will be tested during the \RobotInspection{} (see~\ref{sec:robot_inspection}).

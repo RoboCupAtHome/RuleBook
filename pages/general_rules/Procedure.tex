@@ -3,8 +3,8 @@
 \subsection{Safety First!}\label{rule:safetyfirst}
 
 \begin{enumerate}
-	\item \textbf{Emergency Stop:} At any time, if a robot exhibits dangerous behavior towards people or objects, the owners must immediately stop it.
-	\item \textbf{Stopping on request:} If a referee, member of the Technical or Organizational committee, an Executive or Trustee of the federation stops the robot (by pressing the emergency button) there will be no discussion. Similarly, if they tell the team to stop the robot, the robot must be stopped \emph{immediately}.
+	\item \textbf{Protective Stop:} At any time, if a robot exhibits dangerous behavior towards people or objects, the owners must immediately stop it.
+	\item \textbf{Stopping on request:} If a referee, member of the Technical or Organizational committee, an Executive or Trustee of the federation stops the robot (by pressing the \ProtectiveStop{} button) there will be no discussion. Similarly, if they tell the team to stop the robot, the team must immediately press the \ProtectiveStop{} button (or, as a last resort, the \PowerStop{} button).
 	\item \textbf{Penalties:} Failure to comply results in immediate disqualification from the ongoing competition by the \AtHome{} \TC{}. Additionally, the team and its members may be banned from future competitions for at least one year by the RoboCup Federation Trustee Board.
 \end{enumerate}
 
@@ -78,7 +78,7 @@ Robots that do not comply with the rules are stopped and removed from the \Arena
 \begin{enumerate}
 	\item It is the decision of the referees and the \TC{} member monitoring the test if and when to remove a robot.
 
-	\item When told to do so by the referees or the \TC{} member, the team must immediately stop the robot, and remove it from the \Arena{} without disturbing the ongoing test.
+	\item When told to do so by the referees or the \TC{} member, the team must immediately press the \ProtectiveStop{} button (or, as a last resort, the \PowerStop{} button), and remove the robot from the \Arena{} without disturbing the ongoing test.
 	
 	\item More than one team member is allowed to enter the \Arena{} after the robot has been stopped to quickly remove it.
 
@@ -99,7 +99,7 @@ For tasks where the robot starts inside the arena or the task does not involve e
 	\begin{itemize}[nosep]
 		\item Pressing a physical button on the robot (must be easily accessible and clearly marked as the start button)
 		\item Pressing a physical button on a remote controller
-		\item Releasing the emergency stop button
+		\item Releasing the \ProtectiveStop{} button
         \item Applying pressure to the robot's contact/pressure sensors (e.g., pushing the head, gripper or an arm joint).
 		\item Verbal instructions
 		\item Hand gesture
