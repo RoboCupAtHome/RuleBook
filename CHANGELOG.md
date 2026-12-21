@@ -1,6 +1,7 @@
 # Changelog
 
 [Current Draft]: https://github.com/RoboCupAtHome/RuleBook/compare/2026.2..HEAD
+[2027.1-pre]: https://github.com/RoboCupAtHome/RuleBook/compare/2026.2..2027.1-pre
 [2026.2]: https://github.com/RoboCupAtHome/RuleBook/compare/2026.1..2026.2
 [2026.1]: https://github.com/RoboCupAtHome/RuleBook/compare/2025.1..2026.1
 [2025.1]: https://github.com/RoboCupAtHome/RuleBook/compare/2024.2..2025.1
@@ -13,6 +14,8 @@
 All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
+
+## Rulebook (2017.1 prerelease)[2027.1-pre] - 2026-12-21
 
 * [#1078](https://github.com/RoboCupAtHome/RuleBook/pull/1078) Update the **Total score** calculation
   * The Total score is now calculated as the sum of the Tests score and the Finals score, replacing the previous explicit 50/50 weighting system.
