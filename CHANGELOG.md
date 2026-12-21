@@ -22,6 +22,10 @@ All notable changes to this project will be documented in this file.
 
 * [#1069](https://github.com/RoboCupAtHome/RuleBook/pull/1069) Clarification for penalty application
   * Generalize the rule so that penalties usually only reduce points scored after the penalty is incurred.
+* [#1068](https://github.com/RoboCupAtHome/RuleBook/pull/1068) Rework **Human Robot Interaction Challenge**
+  * Reorganized the challenge into multiple scenarios distributed across the arena rooms.
+  * The robot decides which scenarios to attempt and in which order.
+  * Added guidelines for handling volunteer errors.
 * [#1064](https://github.com/RoboCupAtHome/RuleBook/pull/1064) Update **GPSR** with command category selection and revised scoring
   * Introduce ten defined command categories covering information, perception, human interaction, object manipulation, and domestic-environment interaction.
   * Before each test, teams select at least three categories for their command pool. The three commands are generated from three different selected categories; missing or invalid selections default to all categories.
