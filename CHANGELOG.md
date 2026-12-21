@@ -14,12 +14,16 @@ All notable changes to this project will be documented in this file.
 
 ## Rulebook [Current Draft]
 
+* [#1078](https://github.com/RoboCupAtHome/RuleBook/pull/1078) Update the **Total score** calculation
+  * The Total score is now calculated as the sum of the Tests score and the Finals score, replacing the previous explicit 50/50 weighting system.
+  * The Finals scoresheet will be calibrated so that a strong Finals performance contributes approximately as much as the combined score of the four regular tasks. This is intended to maintain a balanced influence of the Finals.
+  * Teams that do not qualify for the Finals will receive a Finals score of zero.
+  * In the event of a tie in the Total score, the team with the higher Finals score will rank higher.
 * [#1071](https://github.com/RoboCupAtHome/RuleBook/pull/1071) Rework **Finals** into a medley of the regular tests
   * Four rooms each host a station with an excerpt of **Pick and Place**, **Doing Laundry**, **GPSR**, and the **Human Robot Interaction Challenge**. The robot freely chooses which stations to attend and in which order.
   * Stations are balanced to award roughly the same points and take roughly the same time for their first completion.
   * Repeating a skill within a station awards only 25% of its points, to reward showing a broad range of capabilities.
   * The show must go on rule now restarts the robot at its current station; restarts are unlimited, each incurring a penalty, and HRI and GPSR interactions may be reattempted, keeping the best attempt.
-
 * [#1069](https://github.com/RoboCupAtHome/RuleBook/pull/1069) Clarification for penalty application
   * Generalize the rule so that penalties usually only reduce points scored after the penalty is incurred.
 * [#1068](https://github.com/RoboCupAtHome/RuleBook/pull/1068) Rework **Human Robot Interaction Challenge**
