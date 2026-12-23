@@ -76,15 +76,18 @@
 
 % Uncomment to get aesthetic improvement
 \cleardoublepage{}
-\input{tasks/HRIChallenge}
+% The tasks are written in the standard format (tasks/*.json);
+% the Makefile generates the LaTeX into .build/tasks/
+\input{task-standard/task-macros}
+\input{.build/tasks/human_robot_interaction}
 \newpage{}
-\input{tasks/PickAndPlaceChallenge}
+\input{.build/tasks/pick_and_place}
 \newpage{}
-\input{tasks/GPSR}
+\input{.build/tasks/gpsr}
 \newpage{}
-\input{tasks/DoingLaundry}
+\input{.build/tasks/doing_laundry}
 \newpage{}
-\input{tasks/Finals}
+\input{.build/tasks/finals}
 
 \input{pages/Appendices}
 

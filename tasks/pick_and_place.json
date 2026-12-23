@@ -1,0 +1,306 @@
+{
+    "id": "pick_and_place",
+    "title": "Pick and Place Challenge",
+    "label": "test:pick-and-place-challenge",
+    "level": "section",
+    "description": "This challenge evaluates manipulation capabilities through cleaning and organizing the kitchen and preparing a simple breakfast.",
+    "main_goals": [
+        "Tidy up all objects on the dining table: dirty tableware and cutlery into the dishwasher, designated trash into the trash bin, other objects into the cabinet grouped with similar items.",
+        "Set up breakfast on a clean area of the dining table, including a bowl, spoon, cereal, and milk."
+    ],
+    "optional_goals": [
+        "Pick up trash from the floor.",
+        "Open and close the dishwasher door.",
+        "Pull and push the dishwasher rack.",
+        "Place a dishwasher tab inside the dishwasher.",
+        "Pour milk and cereal into the breakfast bowl."
+    ],
+    "focus": [
+        "Object perception",
+        "Manipulation in narrow spaces",
+        "Task planning"
+    ],
+    "setup": {
+        "locations": [
+            { "name": "Start location", "text": "Outside the arena, at the entrance door." },
+            { "name": "Test location", "text": "Mainly the kitchen." }
+        ],
+        "people": [],
+        "furniture": [
+            {
+                "location": "In the kitchen, near the dining table",
+                "items": [
+                    { "name": "Dishwasher", "text": "Closed at the start." }
+                ]
+            },
+            {
+                "location": "In the kitchen",
+                "items": [
+                    { "name": "Dining table", "text": "Within 50 cm of its default location." },
+                    { "name": "Trash bin" }
+                ]
+            },
+            {
+                "location": "Around the dining table",
+                "items": [
+                    { "name": "Chair", "text": "Optional. There may be more than one." }
+                ]
+            },
+            {
+                "location": "In the arena, in a fixed position",
+                "items": [
+                    { "name": "Extra surface", "text": "A surface with common objects (worldwide available objects, see the Objects section of the Scenario). Within 5 cm of its default location." }
+                ]
+            },
+            {
+                "location": "At the place announced by the OC during the setup days",
+                "items": [
+                    { "name": "Cabinet", "text": "A doorless cabinet. It contains objects arranged by category or similarity on different shelves." }
+                ]
+            }
+        ],
+        "objects": [
+            {
+                "location": "On the dining table",
+                "note": "A typical post-meal setting; objects may be stacked.",
+                "items": [
+                    { "name": "Cutlery", "text": "A fork, a knife, or a spoon." },
+                    { "name": "Mug or cup" },
+                    { "name": "Plate" },
+                    { "name": "Trash item", "text": "From the trash category, announced during the setup days." },
+                    { "name": "Known object 1", "text": "Not cutlery, tableware, or trash." },
+                    { "name": "Known object 2", "text": "Not cutlery, tableware, or trash." },
+                    { "name": "Decoration", "text": "Optional, e.g. a flower." }
+                ]
+            },
+            {
+                "location": "On the extra surface",
+                "note": "From the common objects set, in an easy configuration; nothing else is on this surface.",
+                "items": [
+                    { "name": "Common object 1" },
+                    { "name": "Common object 2" }
+                ]
+            },
+            {
+                "location": "In the kitchen, on a designated surface",
+                "items": [
+                    { "name": "Bowl" },
+                    { "name": "Spoon" },
+                    { "name": "Dishwasher tab" }
+                ]
+            },
+            {
+                "location": "On the floor, near the trash bin",
+                "items": [
+                    { "name": "Floor trash item" }
+                ]
+            },
+            {
+                "location": "Inside the cabinet",
+                "items": [
+                    { "name": "Cabinet object", "text": "There are several. Each side of the shelves contains objects arranged in groups, either by category or likeliness." }
+                ]
+            },
+            {
+                "location": "Inside the cabinet, next to its category",
+                "items": [
+                    { "name": "Milk", "text": "Closed by default." },
+                    { "name": "Cereal", "text": "The cornflakes are open by default." }
+                ]
+            }
+        ]
+    },
+    "procedure": [
+        {
+            "title": "Test start",
+            "text": "The robot moves to the kitchen when the arena door is open."
+        },
+        {
+            "title": "Dining table clean up",
+            "text": "The robot tidies the dining table by placing cutlery and tableware into the dishwasher, trash into the trash bin, and all other objects into the cabinet. The robot also places the dishwasher tab inside the dishwasher slot."
+        },
+        {
+            "title": "Serve breakfast",
+            "text": "The robot sets the breakfast by placing the bowl, spoon, cereal, and milk on the dining table."
+        },
+        {
+            "title": "Extra surface clean up",
+            "text": "The robot places the two objects from the extra surface into the cabinet, as in the dining table clean up."
+        },
+        {
+            "title": "Sequence",
+            "text": "The robot may determine the order and method for performing all pick-and-place tasks. No predefined sequence is required, and the robot may execute tasks in any order it deems optimal."
+        }
+    ],
+    "additional_rules": [
+        {
+            "title": "First pick bonus",
+            "text": "To encourage manipulation, the robot receives an additional bonus for successfully picking the first object during the test. This bonus is awarded only once.",
+            "applies_to": [
+                "first_pick_bonus"
+            ]
+        },
+        {
+            "title": "Designated location",
+            "text": "All objects designated location correspond to the appropriate furniture, either on top of or inside.",
+            "applies_to": [
+                "place_object"
+            ]
+        },
+        {
+            "title": "Safe placing",
+            "text": "Objects must be placed with care, namely the robot should place rather than throw or drop objects.",
+            "applies_to": [
+                "objects_dropped_placing"
+            ]
+        },
+        {
+            "title": "Dishwasher",
+            "text": "The robot may request assistance to open or close the door or internal racks at any time. If the robot fails to operate the door or racks autonomously, it must explicitly notify the referee and request help. Points for closing are only awarded after at least one item has been placed inside.",
+            "applies_to": [
+                "dishwasher_door",
+                "dishwasher_rack"
+            ]
+        },
+        {
+            "title": "Correct dishwasher item placement",
+            "text": "Items must be correctly positioned in the rack, as a human would place them and cleanable by the machine.",
+            "applies_to": [
+                "in_dishwasher"
+            ]
+        },
+        {
+            "title": "Incorrect cabinet categorization",
+            "text": "Objects must be grouped with similar items. Misplaced items incur score reductions. Objects that do not semantically belong to any of the categories represented on the shelves should be put in an empty part of the shelf.",
+            "applies_to": [
+                "next_to_similar"
+            ]
+        },
+        {
+            "title": "Breakfast placement",
+            "text": "The table must be set in a typical setting for a meal. The spoon must be placed next to the bowl, and the cereal and milk must be placed next to each other.",
+            "applies_to": [
+                "breakfast_not_served"
+            ]
+        },
+        {
+            "title": "Breakfast area cleanliness",
+            "text": "The area immediately surrounding the breakfast items on the dining table must be kept clear of any other objects. Items too close (5 cm) or cluttering the space will result in a score penalty for the breakfast placement.",
+            "applies_to": [
+                "breakfast_not_clean"
+            ]
+        },
+        {
+            "title": "Pouring",
+            "text": "If the robot needs help to open the milk container for pouring it must clearly ask for help. The robot must pour a significant amount of milk and cereal into the bowl. Pouring a couple of drops of milk or bits of cereal is not enough. Pouring is only scored after its prerequisite steps (e.g., placing an item).",
+            "applies_to": [
+                "open_milk",
+                "pour_cereal_milk",
+                "spill_cereal_milk"
+            ]
+        },
+        {
+            "title": "Human assistance",
+            "text": "No people are involved unless the robot explicitly requests assistance. Scores are reduced if the robot receives help, such as pointing to objects, handing objects to the robot, repositioning items or changes to the environment. Assistance with opening the milk container or moving parts of the dishwasher does not incur a penalty. If a robot requests human assistance for environment changes (such as chairs, decorations, ...), the score reduction is applied per item. For example, if the robot requests chairs to be moved for easier access to the dining table, a score reduction is applied per chair. For decorations, the score reduction is applied per group of nearby items moved (if three candles are touching or close to each other it is considered one item; however, if there is a candle on each side of the dining table and the robot requests a move on both, it is considered two items).",
+            "applies_to": [
+                "assistance_reposition",
+                "assistance_handover",
+                "env_changes",
+                "assistance_open_milk",
+                "assistance_dishwasher"
+            ]
+        },
+        {
+            "title": "Communicating perception",
+            "text": "The robot must clearly indicate its perception to the referee. Pointing, attempting to pick objects, or visualizing one object at a time is sufficient. If visualization is utilized, the surrounding scene must remain visible and the robot needs to announce and confirm the referee perceived the visualization.",
+            "applies_to": [
+                "recognize_object",
+                "perceive_shelf"
+            ]
+        }
+    ],
+    "oc_instructions": [
+        "During the setup days, provide official cutlery and tableware.",
+        "At the start of the setup days, place any decoration on the dining table.",
+        "During the setup days, provide official objects.",
+        "During the setup days, designate and announce a trash category.",
+        "During the setup days, announce the dining table, extra surface and cabinet used for the test.",
+        "During the setup days, announce the location of the dishwasher tab (in the kitchen).",
+        "During the setup days, announce the locations of the bowl and spoon (in the kitchen)."
+    ],
+    "referee_instructions": [
+        "Place dining table objects (1 cutlery, 1 plate, 1 mug/cup, 1 trash, 2 other objects).",
+        "Place extra surface objects (2 common objects).",
+        "Place one trash on the floor (near trash bin).",
+        "Place the dishwasher tab.",
+        "Place the bowl and spoon.",
+        "Place the milk and cereal inside the cabinet next to their respective category.",
+        "Arrange cabinet objects by category or similarity."
+    ],
+    "volunteer_instructions": [],
+    "scoresheet": {
+        "max_time_min": 7,
+        "alternative_start_signal": false,
+        "sections": [
+            {
+                "heading": "",
+                "items": [
+                    { "id": "navigate_table", "label": "Navigate to the table", "points": 15 },
+                    { "id": "recognize_object", "label": "Correctly recognize an object", "points": 10, "maxCount": 14 },
+                    { "id": "perceive_shelf", "label": "Perceive objects on a shelf and indicate the correct placement", "points": 30, "maxCount": 4 }
+                ]
+            },
+            {
+                "heading": "Picking",
+                "items": [
+                    { "id": "pick_object", "label": "Picking up an object for transportation", "points": 50, "maxCount": 14,
+                      "modifiers": [
+                          { "id": "first_pick_bonus", "label": "First Pick Bonus", "points": 100 },
+                          { "id": "from_floor", "label": "From the floor", "points": 30 },
+                          { "id": "cutlery", "label": "Cutlery", "points": 50, "maxCount": 2 },
+                          { "id": "plate", "label": "Plate", "points": 100 },
+                          { "id": "dishwasher_tab", "label": "Dishwasher tab", "points": 100 } ],
+                      "penalties": [
+                          { "id": "common_object_pick", "label": "Common object from auxiliary table", "points": 20, "maxCount": 2 } ] }
+                ]
+            },
+            {
+                "heading": "Placing",
+                "items": [
+                    { "id": "place_object", "label": "Place an object in its designated location", "points": 40, "maxCount": 14,
+                      "modifiers": [
+                          { "id": "in_dishwasher", "label": "Correctly in the dishwasher", "points": 70, "maxCount": 3 },
+                          { "id": "next_to_similar", "label": "Next to similar objects in the cabinet", "points": 20, "maxCount": 2 },
+                          { "id": "dishwasher_tab_slot", "label": "In the dishwasher tab slot inside the dishwasher", "points": 160 } ],
+                      "penalties": [
+                          { "id": "breakfast_not_clean", "label": "Area around breakfast items is not cleaned", "points": 30, "maxCount": 4 },
+                          { "id": "common_object_place", "label": "Common object from auxiliary table", "points": 20, "maxCount": 2 } ] }
+                ]
+            },
+            {
+                "heading": "Extra rewards",
+                "items": [
+                    { "id": "dishwasher_rack", "label": "Pull or push the dishwasher rack", "points": 100, "maxCount": 2 },
+                    { "id": "dishwasher_door", "label": "Open or close the dishwasher door without assistance", "points": 200, "maxCount": 2 },
+                    { "id": "open_milk", "label": "Open milk container without assistance", "points": 400 },
+                    { "id": "pour_cereal_milk", "label": "Pour cereal or milk into the bowl without assistance", "points": 200, "maxCount": 2 }
+                ]
+            },
+            {
+                "heading": "Penalties",
+                "kind": "penalties",
+                "items": [
+                    { "id": "objects_dropped_placing", "label": "Objects thrown or dropped while placing", "points": 40, "maxCount": 14 },
+                    { "id": "breakfast_not_served", "label": "Breakfast not served in a typical meal setting", "points": 50 },
+                    { "id": "objects_dropped_floor", "label": "Objects dropped on the floor", "points": 40, "maxCount": 14 },
+                    { "id": "spill_cereal_milk", "label": "Spilling cereal and milk while pouring", "points": 100, "maxCount": 2 },
+                    { "id": "assistance_reposition", "label": "Human assistance: object repositioned by a person", "points": 30, "maxCount": 14 },
+                    { "id": "assistance_handover", "label": "Human assistance: handover", "points": 100, "maxCount": 28 },
+                    { "id": "env_changes", "label": "Human assistance: environment changes (per item)", "points": 100 },
+                    { "id": "assistance_open_milk", "label": "Human assistance: opening milk container", "points": 0 },
+                    { "id": "assistance_dishwasher", "label": "Human assistance: moving dishwasher door or rack", "points": 0 }
+                ]
+            }
+        ]
+    }
+}

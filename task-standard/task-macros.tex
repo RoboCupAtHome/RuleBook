@@ -1,0 +1,20 @@
+% Look of the common part of every task. Change it here, all tasks follow.
+\newenvironment{taskblock}[1]{\subsection*{#1}}{}
+\newcommand{\taskfield}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\makeatletter
+\newenvironment{taskgoals}{\@beginparpenalty=10000 \begin{enumerate}[nosep,leftmargin=2em]}{\end{enumerate}}
+\makeatother
+\newenvironment{tasksteps}{\begin{enumerate}[label=\theenumi.\arabic*.,nosep,leftmargin=2.6em]}{\end{enumerate}}
+\newenvironment{tasksubsteps}{\begin{enumerate}[label=\theenumi.\arabic{enumii}.\arabic*.,nosep,leftmargin=3.2em]}{\end{enumerate}}
+\newcommand{\tasksetupgroup}[1]{\par\smallskip\noindent\textit{#1}\par\nopagebreak}
+\makeatletter % the first item stays on the page of its heading
+\newenvironment{taskentries}{\@beginparpenalty=10000 \begin{itemize}[nosep,leftmargin=1.6em]}{\end{itemize}}
+\makeatother
+\newcommand{\taskentry}[2]{\item \ifx\relax#1\relax#2\else\textbf{#1:} #2\fi}
+% scoresheet table
+\newenvironment{tasksheet}{\par\smallskip\noindent\begin{tabular*}{\linewidth}{@{}p{0.80\linewidth}@{\extracolsep{\fill}}r@{}}\toprule\textbf{Action}&\textbf{Score}\\\midrule}{\bottomrule\end{tabular*}\par}
+\newcommand{\sheetheading}[1]{\multicolumn{2}{@{}l}{\textbf{#1}}\\}
+\newcommand{\sheetrow}[2]{#1&#2\\}
+\newcommand{\sheetnote}[1]{\hspace{1.2em}\emph{#1}&\\}
+\newcommand{\sheetsub}[2]{\hspace{1.2em}#1&#2\\}
+\newcommand{\sheettotal}[2]{\midrule\textbf{#1}&\textbf{#2}\\}

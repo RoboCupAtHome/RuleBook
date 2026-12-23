@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RoboCup@Home task definition",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "description",
+    "main_goals",
+    "optional_goals",
+    "focus",
+    "setup",
+    "procedure",
+    "additional_rules",
+    "oc_instructions",
+    "referee_instructions",
+    "volunteer_instructions",
+    "scoresheet"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string",
+      "description": "LaTeX label used by the rulebook, e.g. test:gpsr"
+    },
+    "level": {
+      "enum": [
+        "section",
+        "chapter"
+      ],
+      "description": "heading level in the rulebook (default section)"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
+    "main_goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "optional_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "focus": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "setup": {
+      "type": "object",
+      "required": [
+        "locations",
+        "people",
+        "furniture",
+        "objects"
+      ],
+      "properties": {
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          }
+        },
+        "furniture": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          }
+        }
+      }
+    },
+    "procedure": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "additional_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "oc_instructions": {
+      "$ref": "#/$defs/instructions"
+    },
+    "referee_instructions": {
+      "$ref": "#/$defs/instructions"
+    },
+    "volunteer_instructions": {
+      "$ref": "#/$defs/instructions"
+    },
+    "scoresheet": {
+      "type": "object",
+      "required": [
+        "max_time_min",
+        "sections"
+      ],
+      "properties": {
+        "max_time_min": {
+          "type": "number"
+        },
+        "alternative_start_signal": {
+          "type": "boolean"
+        },
+        "special_lines": {
+          "type": "boolean",
+          "description": "print not attending / alternative start / outstanding (default true)"
+        },
+        "outstanding": {
+          "type": "boolean"
+        },
+        "show_total": {
+          "type": "boolean"
+        },
+        "referee_note": {
+          "type": "string"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "items"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/line"
+                    },
+                    {
+                      "$ref": "#/$defs/note"
+                    }
+                  ]
+                }
+              },
+              "kind": {
+                "enum": [
+                  "penalties"
+                ],
+                "description": "set on a section whose lines are penalties that stand alone"
+              },
+              "part": {
+                "type": "string",
+                "description": "id of the part this section scores; the heading must be the printed name of the part"
+              },
+              "shared": {
+                "type": "boolean",
+                "description": "lines scored once in every part (maxCount = number of parts)"
+              },
+              "subtotal": {
+                "type": "string",
+                "description": "label of a computed line with the maximum of this part, including the shared lines"
+              }
+            }
+          }
+        },
+        "breakable": {
+          "type": "boolean",
+          "description": "the scoresheet table may continue on the next page"
+        }
+      }
+    },
+    "notice": {
+      "type": "string",
+      "description": "optional warning printed in a red box under the title"
+    },
+    "parts": {
+      "type": "object",
+      "description": "only for tasks made of several parts, such as the HRI scenarios or the Finals stations",
+      "required": [
+        "heading",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "type": "string",
+          "minLength": 1,
+          "description": "e.g. Scenarios, Stations"
+        },
+        "singular": {
+          "type": "string",
+          "minLength": 1,
+          "description": "name of one part, e.g. Scenario; printed with the difficulty. Required if a part has a difficulty"
+        },
+        "text": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "difficulty": {
+                "enum": [
+                  "easy",
+                  "medium",
+                  "hard"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "goal": {
+                "type": "string"
+              },
+              "focus": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "setup": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "the groups that apply to this part",
+                "properties": {
+                  "locations": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/entry"
+                    }
+                  },
+                  "people": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/place"
+                    }
+                  },
+                  "furniture": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/place"
+                    }
+                  },
+                  "objects": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/place"
+                    }
+                  }
+                }
+              },
+              "procedure": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/step"
+                }
+              },
+              "additional_rules": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/rule"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "name",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "description": "a location and the items that are there at the start",
+      "required": [
+        "location",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "description": "where the item is at the start, without a final period"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "a remark that is true for all items in this location"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "description": "one person, piece of furniture or object, never a group",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "a list of texts; if an instruction applies at a given moment, say so in the text"
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "points"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "points": {
+          "type": "number"
+        },
+        "maxCount": {
+          "type": "integer"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "penalties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "description": "optional, see the scoring-system proposal"
+        },
+        "factor": {
+          "type": "string",
+          "description": "symbol of a factor that multiplies the points, defined in the rules (e.g. CCF). The maximum score counts it as 1."
+        }
+      },
+      "description": "a scoring line. With maxCount it can be earned several times, without it only once. Inside 'modifiers' it is a bonus, inside 'penalties' a deduction."
+    },
+    "note": {
+      "type": "object",
+      "required": [
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "title",
+        "text"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of scoresheet lines this rule governs"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          },
+          "description": "sub-list of the rule, e.g. the command categories"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "description": "sub-steps, e.g. the HRI scenarios (each with its own steps) or the GPSR Command Categories",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "items": {
+                "type": "array",
+                "description": "steps of a sub-step, e.g. the procedure of one HRI scenario",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

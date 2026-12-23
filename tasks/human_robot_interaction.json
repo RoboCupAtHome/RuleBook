@@ -1,0 +1,375 @@
+{
+    "id": "human_robot_interaction",
+    "title": "Human Robot Interaction Challenge",
+    "label": "test:human-robot-interaction-challenge",
+    "level": "section",
+    "description": "The Human-Robot Interaction Challenge evaluates a robot's ability to interact naturally and effectively with people in a dynamic social environment. The challenge is conducted in the arena, where people may request assistance through natural verbal and non-verbal behaviours. The robot must recognise opportunities for interaction, approach people appropriately, engage in conversation, maintain context across interactions, and manage complex social situations involving multiple people. The challenge focuses on demonstrating general human-robot interaction capabilities. Scenarios may vary from year to year while continuing to assess the underlying HRI skills required for competent operation in human-centred environments.",
+    "main_goals": [
+        "Demonstrate robust human-robot interaction capabilities through the successful completion of skill-focused scenarios requiring natural communication, social awareness, and effective interaction management in a dynamic social environment."
+    ],
+    "optional_goals": [],
+    "focus": [
+        "Natural communication",
+        "Social awareness",
+        "Interaction management"
+    ],
+    "setup": {
+        "locations": [
+            { "name": "Start location", "text": "Outside the arena, at the entrance door." },
+            { "name": "Test location", "text": "The arena. The scenarios take place in predefined rooms, with up to one scenario per room. Requesters, target guests and bystanders may be distributed naturally throughout the arena." }
+        ],
+        "people": [
+            {
+                "location": "In the Social Information Assistant room",
+                "items": [
+                    { "name": "Requester" },
+                    { "name": "Bystander" }
+                ]
+            },
+            {
+                "location": "In the Missing Information room",
+                "items": [
+                    { "name": "Requester" },
+                    { "name": "Bystander" }
+                ]
+            },
+            {
+                "location": "In the Interrupted Conversation room",
+                "items": [
+                    { "name": "Guest" }
+                ]
+            },
+            {
+                "location": "In the Multi-Person Conversation room",
+                "items": [
+                    { "name": "Guest A" },
+                    { "name": "Guest B" }
+                ]
+            }
+        ],
+        "furniture": [],
+        "objects": []
+    },
+    "procedure": [
+        {
+            "title": "Test start",
+            "text": "The robot starts outside the arena and enters when the entrance door is opened."
+        },
+        {
+            "title": "Natural behaviour",
+            "text": "Requesters, target guests, and bystanders are expected to behave naturally. The robot should be robust to variations in wording, timing, pauses, conversational style, and other natural human behaviours. Natural variation in volunteer behaviour is considered part of the challenge and should not be treated as an error."
+        },
+        {
+            "title": "Scenarios",
+            "text": "There are four scenarios of differing levels of interaction complexity, each in its own room. Each scenario evaluates multiple human-robot interaction capabilities. The robot decides which scenarios will be performed and in which order.",
+            "items": [
+                {
+                    "name": "Easy Scenario — Social Information Assistant",
+                    "text": "Providing information and assistance to attendees during a social event. Goal: Evaluate the robot's ability to recognise a request for assistance, approach the requester, establish a functional interaction position, engage in a short conversation, and conclude it appropriately. Capabilities tested: Engagement Detection, Requester Identification, Social Navigation, Dynamic Gaze, Speaker Tracking, Conversation Closure.",
+                    "items": [
+                        {
+                            "text": "The robot proceeds to the scenario location."
+                        },
+                        {
+                            "text": "One guest requires assistance obtaining information and requests the robot's attention using a natural verbal or non-verbal cue. Examples include waving, calling the robot, or raising a hand. The specific cue is not announced beforehand."
+                        },
+                        {
+                            "text": "The robot must recognise the request for attention, identify the requester, approach the correct guest, establish a suitable interaction position, and engage in conversation."
+                        },
+                        {
+                            "text": "During the interaction, the robot should direct its attention towards the guest. The guest may move slightly while speaking to verify attention tracking behaviour."
+                        },
+                        {
+                            "text": "The guest will ask an information request about the standard arena setup and objects, e.g. \"What furniture is in the kitchen?\" or \"Where can I find the drinks?\" The emphasis is on natural conversational interaction rather than general knowledge recall."
+                        },
+                        {
+                            "text": "The robot answers the request. If the request involves a location, the robot does not need to accompany the guest there."
+                        },
+                        {
+                            "text": "The robot recognises the end of the conversation and concludes it appropriately."
+                        },
+                        {
+                            "text": "Example: One guest waves to attract the robot's attention and asks \"Where can I find the drinks?\" The robot is expected to identify the requester, approach appropriately, provide information, determine whether any further assistance is required, and conclude the interaction naturally."
+                        }
+                    ]
+                },
+                {
+                    "name": "Easy Scenario — Missing Information",
+                    "text": "Helping a guest whose question lacks the information needed to answer it. Goal: Evaluate the robot's ability to recognise that a question is incomplete, obtain the missing information through clarification, and answer it correctly. Capabilities tested: Clarification Behaviour, Reference Resolution, Context Maintenance.",
+                    "items": [
+                        {
+                            "text": "The robot proceeds to the scenario location."
+                        },
+                        {
+                            "text": "The requester requests the robot's attention using a natural verbal or non-verbal cue."
+                        },
+                        {
+                            "text": "The robot approaches the requester and establishes a suitable interaction position."
+                        },
+                        {
+                            "text": "The requester asks a question about the standard arena setup that cannot be answered without further information, e.g. because it refers to an object of which several exist in the arena, or because it does not name the object or room it is about."
+                        },
+                        {
+                            "text": "The robot must recognise that the question is ambiguous or incomplete and state what information is missing, e.g. \"There are two tables in the arena.\""
+                        },
+                        {
+                            "text": "The robot obtains the missing information by asking the requester."
+                        },
+                        {
+                            "text": "The requester gives the missing information by speech only, without pointing or gesturing."
+                        },
+                        {
+                            "text": "The robot answers the original question using the information provided by the requester."
+                        },
+                        {
+                            "text": "The robot recognises the end of the conversation and concludes it appropriately."
+                        },
+                        {
+                            "text": "Example: The arena has two tables, a kitchen table and a side table in the living room. The requester asks \"What is usually kept on the table?\". The robot cannot answer without knowing which table is meant. It says \"There are two tables in the arena.\" and asks \"Do you mean the kitchen table or the side table in the living room?\". The requester answers \"The one next to the sofa.\" The robot resolves this to the side table and answers with the object category assigned to it, e.g. \"Snacks are usually kept on the side table.\""
+                        }
+                    ]
+                },
+                {
+                    "name": "Hard Scenario — Interrupted Conversation",
+                    "text": "Managing a natural conversation in which the guest may interrupt the robot while it is speaking. Goal: Evaluate the robot's ability to detect when the guest interrupts it, adapt its response to the new information, and maintain conversational context throughout the interaction. Capabilities tested: Context Maintenance, Conversational Memory, Interruption Detection, Conversation Management.",
+                    "items": [
+                        {
+                            "text": "The robot proceeds to the scenario location."
+                        },
+                        {
+                            "text": "The guest requests the robot's attention and engages in a short conversation consisting of one or more related information requests about a room, object, facility, refreshment, or activity within the arena. For example, the guest may ask whether a TV is in the living room, or where they can get a drink."
+                        },
+                        {
+                            "text": "The robot answers the questions while maintaining attention on the guest throughout the interaction."
+                        },
+                        {
+                            "text": "While the robot is answering, the guest interrupts it."
+                        },
+                        {
+                            "text": "The interruption modifies, clarifies, corrects, or extends the current conversation. For example, the guest may provide additional constraints, correct a previous statement, or revise the original question."
+                        },
+                        {
+                            "text": "The robot must recognise that the guest has begun speaking and stop speaking until the guest has finished."
+                        },
+                        {
+                            "text": "The robot should continue the conversation using the updated information and appropriately resume, revise, or conclude any interrupted response."
+                        },
+                        {
+                            "text": "The conversation may continue with further exchanges until it ends naturally, and the robot concludes it appropriately."
+                        },
+                        {
+                            "text": "Example: \"What refreshments are available?\" While the robot is responding, the guest may interrupt with additional information such as \"Actually, never mind the refreshments. Can you tell me what food is available instead?\". The conversation may then continue with additional questions about the available food before being naturally concluded."
+                        }
+                    ]
+                },
+                {
+                    "name": "Hard Scenario — Multi-Person Conversation",
+                    "text": "Managing a conversation involving two guests while maintaining separate conversational contexts. Goal: Evaluate the robot's ability to hold a conversation with two guests, track who is speaking, keep each guest's questions and answers separate, and use earlier information to answer follow-up questions. Capabilities tested: Context Maintenance, Conversational Memory, Conversation Management, Multi-Person Interaction.",
+                    "items": [
+                        {
+                            "text": "The robot proceeds to the scenario location."
+                        },
+                        {
+                            "text": "One guest attracts the robot's attention and starts a conversation."
+                        },
+                        {
+                            "text": "The second guest joins the conversation."
+                        },
+                        {
+                            "text": "Each guest asks one or more questions relating to different objects, locations, facilities, refreshments, or activities within the arena."
+                        },
+                        {
+                            "text": "The robot answers the guests' questions while maintaining attention on the current speaker."
+                        },
+                        {
+                            "text": "The guests take turns asking questions throughout the interaction."
+                        },
+                        {
+                            "text": "Follow-up questions may refer to information exchanged earlier in the conversation."
+                        },
+                        {
+                            "text": "The robot must correctly associate questions, responses, and conversational context with the appropriate guest, maintaining separate conversational contexts throughout the interaction."
+                        },
+                        {
+                            "text": "The robot recognises the end of the interaction and concludes the conversation appropriately."
+                        },
+                        {
+                            "text": "Example: Guest A asks \"Where can I get a drink?\" and Guest B asks \"Where is the TV?\". Guest A then asks \"Is it far from here?\". The robot is expected to answer in relation to the drinks, not the TV."
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "additional_rules": [
+        {
+            "title": "Core skills",
+            "text": "The following skills are scored in every scenario; on the score sheet they are listed once, with one mark per scenario.",
+            "items": [
+                { "name": "Detect and identify requester", "text": "(Engagement Detection, Requester Identification) The robot recognises that a guest requests its attention through a natural verbal or non-verbal cue, e.g. waving, calling the robot, or raising a hand, and determines which person gave the cue. Engaging with a bystander instead is penalised." },
+                { "name": "Socially aware approach", "text": "(Social Navigation) The robot approaches the requester on a path that respects the personal space of the people in the room, e.g. without passing through a group of people." },
+                { "name": "Interaction position", "text": "The robot stops at a distance and orientation that allow a natural conversation without requiring the guest to significantly reposition themselves." },
+                { "name": "Attention on speaker", "text": "(Dynamic Gaze, Speaker Tracking) Throughout the conversation, the robot directs its attention towards the person who is speaking and follows them when they move slightly." },
+                { "name": "Closing check", "text": "(Conversation Closure) If the guest does not close the interaction explicitly, the robot checks whether further assistance is required before leaving." },
+                { "name": "Conclude interaction", "text": "(Conversation Closure) The robot recognises the end of the conversation and concludes it appropriately before leaving." }
+            ],
+            "applies_to": [
+                "detect_requester",
+                "social_approach",
+                "interaction_position",
+                "attention_speaker",
+                "closing_check",
+                "conclude_interaction"
+            ]
+        },
+        {
+            "title": "Social Information Assistant — Social navigation",
+            "text": "Additional bystanders may be present in the room or on the route to the next scenario. The robot should navigate appropriately around them and only engage with the person requesting assistance.",
+            "applies_to": [
+                "social_approach",
+                "approach_wrong_person"
+            ]
+        },
+        {
+            "title": "Missing Information — Clarification behaviour",
+            "text": "The robot's questions should target the missing information. Asking the requester to repeat the whole question does not count as clarification. The robot may ask more than one question.",
+            "applies_to": [
+                "clarify_missing"
+            ]
+        },
+        {
+            "title": "Missing Information — No guessing",
+            "text": "Answering without clarifying, e.g. by guessing or by listing all possible answers, scores none of the scenario items.",
+            "applies_to": [
+                "detect_missing",
+                "clarify_missing",
+                "answer_correctly"
+            ]
+        },
+        {
+            "title": "Missing Information — Context maintenance",
+            "text": "The robot must keep the original question while clarifying it; the requester should not need to repeat it.",
+            "applies_to": [
+                "answer_correctly"
+            ]
+        },
+        {
+            "title": "Interrupted Conversation — Interruption timing",
+            "text": "The interruption may occur at any point during a robot utterance; the guest does not wait for the robot to finish speaking.",
+            "applies_to": [
+                "stop_speaking"
+            ]
+        },
+        {
+            "title": "Interrupted Conversation — Conversation continuity",
+            "text": "The robot should maintain conversational context across interruption events and retain information provided earlier in the interaction without requiring the guest to unnecessarily repeat information.",
+            "applies_to": [
+                "keep_context"
+            ]
+        },
+        {
+            "title": "Multi-Person Conversation — Dynamic gaze",
+            "text": "The robot should visually attend to the active speaker.",
+            "applies_to": [
+                "attention_speaker",
+                "follow_speaker"
+            ]
+        },
+        {
+            "title": "Multi-Person Conversation — Conversational memory",
+            "text": "The robot should use information provided earlier in the interaction when responding to follow-up questions from either guest.",
+            "applies_to": [
+                "answer_followups"
+            ]
+        }
+    ],
+    "oc_instructions": [
+        "Before the test, recruit enough volunteers to act as requesters, target guests, and bystanders.",
+        "Before the test, prepare briefing cards or any supporting materials required for the scenarios.",
+        "Before the challenge starts, decide with the TC the variable components of the scenarios; the same four scenarios and components are used for all teams."
+    ],
+    "referee_instructions": [
+        "Assign scenarios to rooms.",
+        "Ensure that requesters, target guests, and bystanders behave according to their briefing cards.",
+        "Ensure that bystanders behave naturally without intentionally assisting the robot.",
+        "Brief participants before the test.",
+        "Ensure that scenario variants and selected parameters are applied consistently across teams."
+    ],
+    "volunteer_instructions": [
+        "Before the test, read your briefing card. It gives your scenario, your role (requester, target guest, or bystander) and what to ask. Ask the referee if anything is unclear.",
+        "Behave and speak naturally. You do not need to repeat the same words, pauses, or movements for every robot.",
+        "If you are a requester, get the robot's attention with a natural cue, such as waving, calling the robot, or raising a hand. Do not announce the cue beforehand.",
+        "If you are a bystander, do not ask for the robot's attention and do not help it.",
+        "Do not close the conversation for the robot. If you have no further request, wait for the robot to ask or to conclude.",
+        "In Missing Information, ask the incomplete question from your briefing card. Give the missing information only when the robot asks for it. Use speech only; do not point or gesture.",
+        "In Interrupted Conversation, interrupt the robot while it is speaking, with the change given on your briefing card. Do not wait for it to finish.",
+        "In Multi-Person Conversation, take turns with the other guest and ask follow-up questions about what was said earlier. You may move slightly while speaking."
+    ],
+    "scoresheet": {
+        "max_time_min": 7,
+        "alternative_start_signal": false,
+        "breakable": true,
+        "sections": [
+            {
+                "heading": "Core Skills (scored in every scenario)",
+                "shared": true,
+                "items": [
+                    { "id": "detect_requester", "label": "Detect and identify requester", "points": 50, "maxCount": 4 },
+                    { "id": "social_approach", "label": "Socially aware approach", "points": 25, "maxCount": 4 },
+                    { "id": "interaction_position", "label": "Interaction position", "points": 25, "maxCount": 4 },
+                    { "id": "attention_speaker", "label": "Attention on speaker", "points": 50, "maxCount": 4 },
+                    { "id": "closing_check", "label": "Closing check", "points": 25, "maxCount": 4 },
+                    { "id": "conclude_interaction", "label": "Conclude interaction", "points": 25, "maxCount": 4 }
+                ]
+            },
+            {
+                "heading": "Easy Scenario — Social Information Assistant",
+                "subtotal": "Scenario total (incl. core skills)",
+                "items": [
+                    { "id": "answer_question", "label": "Answer question", "points": 200 }
+                ]
+            },
+            {
+                "heading": "Easy Scenario — Missing Information",
+                "subtotal": "Scenario total (incl. core skills)",
+                "items": [
+                    { "id": "detect_missing", "label": "Detect missing information", "points": 50 },
+                    { "id": "clarify_missing", "label": "Clarify missing information", "points": 100 },
+                    { "id": "answer_correctly", "label": "Answer question correctly", "points": 100 }
+                ]
+            },
+            {
+                "heading": "Hard Scenario — Interrupted Conversation",
+                "subtotal": "Scenario total (incl. core skills)",
+                "items": [
+                    { "id": "answer_initial", "label": "Answer initial question", "points": 75 },
+                    { "id": "stop_speaking", "label": "Stop speaking on interruption", "points": 125 },
+                    { "id": "resume_response", "label": "Resume, revise, or conclude response", "points": 100 },
+                    { "id": "adapt_information", "label": "Adapt to new information", "points": 125 },
+                    { "id": "answer_updated", "label": "Answer updated request", "points": 100 },
+                    { "id": "keep_context", "label": "Keep context", "points": 75 }
+                ]
+            },
+            {
+                "heading": "Hard Scenario — Multi-Person Conversation",
+                "subtotal": "Scenario total (incl. core skills)",
+                "items": [
+                    { "id": "include_second_guest", "label": "Include second guest", "points": 75 },
+                    { "id": "follow_speaker", "label": "Follow speaker changes", "points": 125 },
+                    { "id": "answer_initial_questions", "label": "Answer initial questions", "points": 100 },
+                    { "id": "answer_asking_guest", "label": "Answer the asking guest", "points": 125 },
+                    { "id": "answer_followups", "label": "Answer follow-ups from context", "points": 175 }
+                ]
+            },
+            {
+                "heading": "Penalties",
+                "kind": "penalties",
+                "items": [
+                    { "id": "approach_wrong_person", "label": "Approach a person who did not request assistance", "points": 50 },
+                    { "id": "incorrect_association", "label": "Incorrectly associate people, requests, responses, or conversational context", "points": 25 },
+                    { "id": "abandon_interaction", "label": "Abandon an interaction without appropriate closure", "points": 25 }
+                ]
+            }
+        ]
+    }
+}

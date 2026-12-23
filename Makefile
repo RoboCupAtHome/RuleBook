@@ -17,6 +17,14 @@ SOURCES=$(wildcard documents/*.tex)
 _S0 := $(subst .tex,,$(SOURCES))
 TEXRULES := $(subst documents/,, $(_S0))
 
+# Tasks written in the standard format: tasks/*.json -> LaTeX (tools in task-standard/)
+TASK_JSON := $(wildcard tasks/*.json)
+TASK_GEN  := $(patsubst tasks/%.json,.build/tasks/%.tex,$(TASK_JSON))
+
+.build/tasks/%.tex: tasks/%.json task-standard/task2tex.py
+	$(SILENT) mkdir -p .build/tasks
+	$(SILENT) python3 task-standard/task2tex.py --rulebook $< .build/tasks
+
 #################################################
 # Rules
 #################################################
@@ -45,7 +53,7 @@ _SCARP0 := $$(subst .tex,,$$(main_file))
 RULENAME := $$(subst documents/,, $$(_SCARP0))
 
 ## Generates rules for pdfs
-$$(RULENAME): $$(main_file) | .build 
+$$(RULENAME): $$(main_file) $$(TASK_GEN) | .build 
 	$(SILENT) ${YELLOW}; $(MSG)  "Building $$<"; $(RESET)
 ifdef HASRUBBER
 	$(SILENT) rubber --unsafe --pdf --force $$<

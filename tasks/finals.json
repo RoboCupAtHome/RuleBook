@@ -1,0 +1,404 @@
+{
+    "id": "finals",
+    "title": "Finals",
+    "label": "test:final",
+    "level": "chapter",
+    "notice": "Work in progress: This task is still under development. Its rules, stations, and scoring may change before the competition.",
+    "description": "The Finals are a medley of the regular tests. Four rooms of the arena each host a station with a short excerpt of one test: Pick and Place Challenge, Doing Laundry Challenge, General Purpose Service Robot Challenge, and the Human Robot Interaction Challenge. The goal is to showcase the broad performance of the robot across many different tasks and to give the audience a comprehensive view of its capabilities.",
+    "main_goals": [
+        "Score at as many different stations as possible within the time limit."
+    ],
+    "optional_goals": [],
+    "focus": [
+        "Broad performance across many different tasks"
+    ],
+    "setup": {
+        "locations": [
+            { "name": "Start location", "text": "Outside the arena, at the entrance door." },
+            { "name": "Test location", "text": "The arena. Apart from the station setups, it is in its nominal configuration." },
+            { "name": "Pick and Place station", "text": "The kitchen." },
+            { "name": "Doing Laundry station", "text": "The room containing the washing machine." },
+            { "name": "Human Robot Interaction station", "text": "A room assigned by the OC, preferably the living room." },
+            { "name": "GPSR station", "text": "A room assigned by the OC." }
+        ],
+        "people": [
+            {
+                "location": "At the Human Robot Interaction station",
+                "items": [
+                    { "name": "Volunteer 1" },
+                    { "name": "Volunteer 2" }
+                ]
+            },
+            {
+                "location": "At the GPSR station",
+                "items": [
+                    { "name": "Operator" }
+                ]
+            },
+            {
+                "location": "In the arena",
+                "items": [
+                    { "name": "Referee" }
+                ]
+            },
+            {
+                "location": "At a station",
+                "items": [
+                    { "name": "Referee assistant", "text": "Optional. At most one per station." }
+                ]
+            }
+        ],
+        "furniture": [],
+        "objects": []
+    },
+    "parts": {
+        "heading": "Stations",
+        "text": "Each station is located in a different room. Each station is designed to take approximately the same amount of time and to award approximately the same amount of points for its first completion, when executed well. Unless stated otherwise, the rules of the respective test apply at each station, including its human assistance score reductions.",
+        "items": [
+            {
+                "id": "station_pick_and_place",
+                "title": "Pick and Place Station",
+                "setup": {
+                    "furniture": [
+                        {
+                            "location": "In the kitchen",
+                            "items": [
+                                { "name": "Dining table" },
+                                { "name": "Cabinet" }
+                            ]
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "location": "On the dining table",
+                            "items": [
+                                { "name": "Object 1" },
+                                { "name": "Object 2" },
+                                { "name": "Object 3" }
+                            ]
+                        },
+                        {
+                            "location": "Inside the cabinet",
+                            "items": [
+                                { "name": "Cabinet object", "text": "There are several, grouped by category or similarity, as in the Pick and Place Challenge." }
+                            ]
+                        },
+                        {
+                            "location": "Inside the cabinet, next to its category",
+                            "items": [
+                                { "name": "Milk", "text": "Closed." },
+                                { "name": "Cereal", "text": "Open." }
+                            ]
+                        },
+                        {
+                            "location": "In the kitchen, on a designated surface",
+                            "items": [
+                                { "name": "Bowl" }
+                            ]
+                        }
+                    ]
+                },
+                "additional_rules": [
+                    {
+                        "title": "Storing",
+                        "text": "The robot stores objects from the dining table in the cabinet, next to similar objects. Objects designated as difficult by the TC (e.g., small, heavy, or transparent objects) award a bonus.",
+                        "applies_to": [
+                            "store_object",
+                            "difficult_object",
+                            "repeat_store"
+                        ]
+                    },
+                    {
+                        "title": "Breakfast",
+                        "text": "The robot places the bowl on the dining table and pours cereal or milk into it. The breakfast counts as complete once the bowl has been placed and at least one of the two has been poured. Pouring the second item is scored as a repeat.",
+                        "applies_to": [
+                            "place_bowl",
+                            "pour",
+                            "repeat_pour"
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "station_laundry",
+                "title": "Doing Laundry Station",
+                "setup": {
+                    "furniture": [
+                        {
+                            "location": "In the room of the station",
+                            "items": [
+                                { "name": "Table" }
+                            ]
+                        },
+                        {
+                            "location": "Next to the table",
+                            "items": [
+                                { "name": "Laundry basket" }
+                            ]
+                        }
+                    ],
+                    "objects": [
+                        {
+                            "location": "On the table",
+                            "items": [
+                                { "name": "T-shirt", "text": "One T-shirt, laid out flat." }
+                            ]
+                        },
+                        {
+                            "location": "Inside the laundry basket",
+                            "items": [
+                                { "name": "T-shirt in the basket", "text": "There are 2–3." }
+                            ]
+                        }
+                    ]
+                },
+                "additional_rules": [
+                    {
+                        "title": "Folding",
+                        "text": "The robot folds a T-shirt lying on the table. Folding quality is evaluated as in the Doing Laundry Challenge (see Appendix \"Scoring folding\").",
+                        "applies_to": [
+                            "fold_tshirt",
+                            "fold_quality"
+                        ]
+                    },
+                    {
+                        "title": "Spreading",
+                        "text": "The robot spreads a retrieved T-shirt out on the table. The T-shirt counts as spread out once it lies reasonably flat with only minor wrinkles, ready for folding.",
+                        "applies_to": [
+                            "spread_tshirt"
+                        ]
+                    }
+                ],
+                "procedure": [
+                    {
+                        "title": "Folded clothes",
+                        "text": "Folded T-shirts may be moved to the side of the table, or the robot may request a referee to take them away."
+                    },
+                    {
+                        "title": "Order",
+                        "text": "The robot may take, spread and fold T-shirts in any order."
+                    }
+                ]
+            },
+            {
+                "id": "station_hri",
+                "title": "Human Robot Interaction Station",
+                "additional_rules": [
+                    {
+                        "title": "Scenario",
+                        "text": "The Multi-Person Conversation scenario of the Human Robot Interaction Challenge is performed.",
+                        "applies_to": [
+                            "hri_scenario"
+                        ]
+                    },
+                    {
+                        "title": "Repetition",
+                        "text": "The station can only be completed once.",
+                        "applies_to": [
+                            "hri_scenario"
+                        ]
+                    }
+                ],
+                "procedure": [
+                    {
+                        "title": "Information requests",
+                        "text": "The guests' questions relate to the room the station is located in."
+                    }
+                ]
+            },
+            {
+                "id": "station_gpsr",
+                "title": "GPSR Station",
+                "additional_rules": [
+                    {
+                        "title": "Command",
+                        "text": "The robot receives one composite command combining two regular commands from different Command Categories (e.g., \"do X and Y\"). Commands are generated as described in the General Purpose Service Robot Challenge, but restricted to the room of the station, using a dedicated command generator for the Finals.",
+                        "applies_to": [
+                            "understand_composite",
+                            "solve_part"
+                        ]
+                    },
+                    {
+                        "title": "Command Categories",
+                        "text": "Teams do not select Command Categories; all categories that can be executed within the room are available. No Category Coverage Factor is applied.",
+                        "applies_to": [
+                            "solve_part"
+                        ]
+                    },
+                    {
+                        "title": "Excluded rewards",
+                        "text": "The interleaved task and dynamic command adaptation rewards of the General Purpose Service Robot Challenge do not apply."
+                    },
+                    {
+                        "title": "Repetition",
+                        "text": "The station can only be completed once.",
+                        "applies_to": [
+                            "understand_composite",
+                            "solve_part"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "procedure": [
+        {
+            "title": "Test start",
+            "text": "The robot enters the arena when the door is opened."
+        },
+        {
+            "title": "Stations",
+            "text": "The robot freely decides which stations to attend and in which order. It may leave a station and return to it later."
+        },
+        {
+            "title": "Commentator",
+            "text": "The team will be asked to provide a commentator to explain the robot's behavior and answer questions to produce a better viewing experience for the audience."
+        },
+        {
+            "title": "Test end",
+            "text": "The test ends when the time limit is reached."
+        }
+    ],
+    "additional_rules": [
+        {
+            "title": "No reset",
+            "text": "Stations are not reset after being completed. Repetitions are only possible as far as the initial station setup allows (e.g., the number of T-shirts in the basket).",
+            "applies_to": [
+                "repeat_store",
+                "repeat_pour",
+                "repeat_fold",
+                "repeat_take",
+                "repeat_spread"
+            ]
+        },
+        {
+            "title": "Skill decay",
+            "text": "Each scoring line of a station represents a skill. The first time a skill is scored, it awards 100% of its points. Each subsequent time it is scored, it awards 25% of its points (listed as repeat on the score sheet). Penalties attached to a skill decay in the same way (e.g., spilling during a repeated pour is penalized with 25% of the spilling penalty).",
+            "applies_to": [
+                "repeat_store",
+                "repeat_pour",
+                "repeat_spill",
+                "repeat_fold",
+                "repeat_quality",
+                "repeat_take",
+                "repeat_spread"
+            ]
+        },
+        {
+            "title": "Decay scope",
+            "text": "The decay only applies within a station. Scoring a similar skill at another station (e.g., picking an object for a GPSR command) does not count as a repetition."
+        },
+        {
+            "title": "Partial scoring",
+            "text": "Skills are scored individually. Failing one skill of a station does not affect the points of the other skills of that station."
+        },
+        {
+            "title": "Speech recognition",
+            "text": "Bypassing speech recognition is not permitted at the GPSR station (see the General Purpose Service Robot Challenge).",
+            "applies_to": [
+                "understand_composite"
+            ]
+        },
+        {
+            "title": "The show must go on",
+            "text": "To ensure a good experience for the audience, teams are allowed to restart the robot at a station instead of moving it to the entrance.",
+            "items": [
+                { "name": "Restart position", "text": "The robot is placed at the entrance of the room of its current station. The time continues to run." },
+                { "name": "No limit", "text": "The number of restarts is not limited. Each restart incurs the restart penalty." },
+                { "name": "No reset", "text": "The station is not reset. All previously collected points are kept." },
+                { "name": "Interaction stations", "text": "At the HRI and GPSR stations, the interaction may be reattempted from the beginning after a restart. Only the highest-scoring attempt is counted; each reattempt is reduced by all restart penalties incurred before it." },
+                { "name": "No repetition", "text": "A restart does not count as a repetition of a skill." },
+                { "name": "Penalty", "text": "The restart penalty is only applied if the robot continues scoring afterward." }
+            ],
+            "applies_to": [
+                "restart"
+            ]
+        }
+    ],
+    "oc_instructions": [
+        "During the setup days, announce the rooms of the HRI and GPSR stations.",
+        "During the setup days, announce the dining table, cabinet, and bowl location of the Pick and Place station, and the table used at the Doing Laundry station.",
+        "During the setup days, announce the objects designated as difficult.",
+        "During the setup days, recruit volunteers for the HRI station."
+    ],
+    "referee_instructions": [
+        "Before each run, set up the Pick and Place station: place three objects on the dining table, the milk and cereal in the cabinet, and the bowl on its designated surface.",
+        "Before each run, set up the Doing Laundry station: lay out one T-shirt flat on the table and place 2–3 T-shirts in the basket.",
+        "Before each run, brief the two volunteers of the HRI scenario.",
+        "Before each run, generate the composite command for the GPSR station."
+    ],
+    "volunteer_instructions": [
+        "These instructions are for the two volunteers of the Human Robot Interaction station. Follow the instructions for the Multi-Person Conversation scenario of the Human Robot Interaction Challenge.",
+        "Stay at the station until the test ends. The robot decides the order of the stations and may arrive at any time.",
+        "Ask questions about the room in which the station is located.",
+        "If the robot is restarted at the station, start the interaction again from the beginning."
+    ],
+    "scoresheet": {
+        "max_time_min": 10,
+        "alternative_start_signal": false,
+        "special_lines": false,
+        "sections": [
+            {
+                "heading": "Pick and Place Station",
+                "part": "station_pick_and_place",
+                "items": [
+                    { "id": "store_object", "label": "Store an object in the cabinet next to similar objects", "points": 300,
+                      "modifiers": [
+                          { "id": "difficult_object", "label": "Difficult object", "points": 50, "maxCount": 3 } ] },
+                    { "id": "repeat_store", "label": "Repeat: store another object", "points": 75, "maxCount": 2 },
+                    { "id": "place_bowl", "label": "Place the bowl on the dining table", "points": 300 },
+                    { "id": "pour", "label": "Pour cereal or milk into the bowl", "points": 200,
+                      "penalties": [
+                          { "id": "spill", "label": "Spilling cereal or milk while pouring", "points": 100 } ] },
+                    { "id": "repeat_pour", "label": "Repeat: pour the second item", "points": 50,
+                      "penalties": [
+                          { "id": "repeat_spill", "label": "Spilling cereal or milk while pouring", "points": 25 } ] },
+                    { "id": "open_milk", "label": "Open the milk container without assistance", "points": 200 }
+                ]
+            },
+            {
+                "heading": "Doing Laundry Station",
+                "part": "station_laundry",
+                "items": [
+                    { "id": "fold_tshirt", "label": "Fold a T-shirt", "points": 600,
+                      "penalties": [
+                          { "id": "fold_quality", "label": "Quality penalties", "points": 600 } ] },
+                    { "id": "repeat_fold", "label": "Repeat: fold another T-shirt", "points": 150, "maxCount": 3,
+                      "penalties": [
+                          { "id": "repeat_quality", "label": "Quality penalties", "points": 150, "maxCount": 3 } ] },
+                    { "id": "take_tshirt", "label": "Take a T-shirt out of the basket", "points": 100 },
+                    { "id": "repeat_take", "label": "Repeat: take another T-shirt", "points": 25, "maxCount": 2 },
+                    { "id": "spread_tshirt", "label": "Spread a T-shirt out flat on the table", "points": 300 },
+                    { "id": "repeat_spread", "label": "Repeat: spread another T-shirt", "points": 75, "maxCount": 2 }
+                ]
+            },
+            {
+                "heading": "Human Robot Interaction Station",
+                "part": "station_hri",
+                "items": [
+                    { "id": "hri_scenario", "label": "Multi-Person Conversation scenario (points of the scenario score sheet × 1.25)", "points": 1000 }
+                ]
+            },
+            {
+                "heading": "GPSR Station",
+                "part": "station_gpsr",
+                "items": [
+                    { "id": "understand_composite", "label": "Understand the spoken composite command", "points": 100,
+                      "penalties": [
+                          { "id": "rephrase", "label": "Request a rephrasing", "points": 20, "maxCount": 2 },
+                          { "id": "custom_operator", "label": "Using a custom operator", "points": 20 } ] },
+                    { "id": "solve_part", "label": "Solve one part of the composite command", "points": 450, "maxCount": 2 },
+                    { "note": "Human assistance and solving only parts of a skill apply a percentage penalty according to the respective test." }
+                ]
+            },
+            {
+                "heading": "Penalties",
+                "kind": "penalties",
+                "items": [
+                    { "id": "restart", "label": "Restart at a station, per restart (only applies if the robot continues scoring afterwards)", "points": 100 }
+                ]
+            }
+        ],
+        "referee_note": "Note the order in which the stations are attended and mark every restart in the remarks."
+    }
+}
